@@ -1,4 +1,4 @@
-# NanoMIPS — 16-bit 5-Stage Pipelined CPU
+# 16-bit 5-Stage Pipelined MIPS Processor
 
 ## Overview
 A complete 16-bit MIPS-inspired pipelined processor implemented in Verilog.
