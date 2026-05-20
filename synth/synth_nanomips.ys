@@ -1,0 +1,56 @@
+# =============================================================================
+# NanoMIPS Logic Synthesis Script — Yosys
+# Target: generic gate library (CMOS standard cells)
+# =============================================================================
+
+# ── Read RTL sources ─────────────────────────────────────────────────────────
+read_verilog -I rtl/core -sv rtl/core/nanomips_defs.vh
+read_verilog -I rtl/core rtl/core/pc_reg.v
+read_verilog -I rtl/core rtl/core/if_id_reg.v
+read_verilog -I rtl/core rtl/core/regfile.v
+read_verilog -I rtl/core rtl/core/alu.v
+read_verilog -I rtl/core rtl/core/control.v
+read_verilog -I rtl/core rtl/core/stage_if.v
+read_verilog -I rtl/core rtl/core/stage_id.v
+read_verilog -I rtl/core rtl/core/id_ex_reg.v
+read_verilog -I rtl/core rtl/core/stage_ex.v
+read_verilog -I rtl/core rtl/core/ex_mem_reg.v
+read_verilog -I rtl/core rtl/core/stage_mem.v
+read_verilog -I rtl/core rtl/core/mem_wb_reg.v
+read_verilog -I rtl/core rtl/core/stage_wb.v
+read_verilog -I rtl/core rtl/core/hazard.v
+read_verilog -I rtl/core rtl/core/nanomips_core.v
+
+# ── Elaborate & check ────────────────────────────────────────────────────────
+hierarchy -check -top nanomips_core
+check
+
+# ── High-level synthesis passes ──────────────────────────────────────────────
+proc          ;# Convert processes (always blocks) to netlists
+opt           ;# Optimise constants, remove dead logic
+fsm           ;# Extract and optimise finite state machines
+opt           ;# Second optimisation pass
+memory        ;# Map memories (register file arrays)
+opt
+
+# ── Technology mapping to generic cells ──────────────────────────────────────
+techmap       ;# Map to generic gates
+opt -fast
+
+# ── Map flip-flops ────────────────────────────────────────────────────────────
+dfflibmap -liberty synth/nanomips_cells.lib 2>/dev/null || \
+    techmap -map +/techmap.v
+
+# ── ABC: logic optimisation + gate mapping ───────────────────────────────────
+abc -g cmos   ;# Map to CMOS AND/OR/NOT/DFF
+opt_clean -purge
+
+# ── Reports ──────────────────────────────────────────────────────────────────
+stat -width   ;# Gate count, area estimate
+tee -o reports/hierarchy.rpt hierarchy
+tee -o reports/stat.rpt stat -width
+
+# ── Write outputs ─────────────────────────────────────────────────────────────
+write_verilog -noattr synth/nanomips_netlist.v
+write_json    synth/nanomips_synth.json
+write_blif    synth/nanomips.blif

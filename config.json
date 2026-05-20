@@ -1,0 +1,7 @@
+{
+    "DESIGN_NAME": "mips_processor",
+    "VERILOG_FILES": "dir::rtl/core/*.v",
+    "CLOCK_PORT": "clk",
+    "CLOCK_PERIOD": 20,
+    "FP_CORE_UTIL": 40
+}

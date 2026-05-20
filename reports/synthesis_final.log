@@ -1,0 +1,918 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+yosys> 
+
+yosys> read_verilog synth/nanomips_combined.v
+1. Executing Verilog-2005 frontend: synth/nanomips_combined.v
+Parsing Verilog input from `synth/nanomips_combined.v' to AST representation.
+Generating RTLIL representation for module `\pc_reg'.
+Generating RTLIL representation for module `\if_id_reg'.
+Generating RTLIL representation for module `\regfile'.
+Warning: Replacing memory \regs with list of registers. See synth/nanomips_combined.v:157
+Generating RTLIL representation for module `\alu'.
+Generating RTLIL representation for module `\control'.
+Generating RTLIL representation for module `\stage_if'.
+Generating RTLIL representation for module `\stage_id'.
+Generating RTLIL representation for module `\id_ex_reg'.
+Generating RTLIL representation for module `\stage_ex'.
+Generating RTLIL representation for module `\ex_mem_reg'.
+Generating RTLIL representation for module `\stage_mem'.
+Generating RTLIL representation for module `\mem_wb_reg'.
+Generating RTLIL representation for module `\stage_wb'.
+Generating RTLIL representation for module `\hazard'.
+Generating RTLIL representation for module `\nanomips_core'.
+Successfully finished Verilog frontend.
+
+yosys> hierarchy -check -top nanomips_core
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \nanomips_core
+Used module:     \stage_wb
+Used module:     \mem_wb_reg
+Used module:     \stage_mem
+Used module:     \ex_mem_reg
+Used module:     \stage_ex
+Used module:         \alu
+Used module:     \id_ex_reg
+Used module:     \stage_id
+Used module:         \control
+Used module:         \regfile
+Used module:     \if_id_reg
+Used module:     \stage_if
+Used module:         \pc_reg
+Used module:     \hazard
+
+2.2. Analyzing design hierarchy..
+Top module:  \nanomips_core
+Used module:     \stage_wb
+Used module:     \mem_wb_reg
+Used module:     \stage_mem
+Used module:     \ex_mem_reg
+Used module:     \stage_ex
+Used module:         \alu
+Used module:     \id_ex_reg
+Used module:     \stage_id
+Used module:         \control
+Used module:         \regfile
+Used module:     \if_id_reg
+Used module:     \stage_if
+Used module:         \pc_reg
+Used module:     \hazard
+Removed 0 unused modules.
+
+yosys> proc
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 4 switch rules as full_case in process $proc$synth/nanomips_combined.v:1114$164 in module hazard.
+Marked 1 switch rules as full_case in process $proc$synth/nanomips_combined.v:942$103 in module mem_wb_reg.
+Marked 1 switch rules as full_case in process $proc$synth/nanomips_combined.v:891$94 in module stage_mem.
+Marked 2 switch rules as full_case in process $proc$synth/nanomips_combined.v:774$83 in module ex_mem_reg.
+Marked 1 switch rules as full_case in process $proc$synth/nanomips_combined.v:689$75 in module stage_ex.
+Marked 1 switch rules as full_case in process $proc$synth/nanomips_combined.v:678$74 in module stage_ex.
+Marked 2 switch rules as full_case in process $proc$synth/nanomips_combined.v:561$72 in module id_ex_reg.
+Marked 1 switch rules as full_case in process $proc$synth/nanomips_combined.v:415$51 in module stage_if.
+Removed 2 dead cases from process $proc$synth/nanomips_combined.v:235$50 in module control.
+Marked 3 switch rules as full_case in process $proc$synth/nanomips_combined.v:235$50 in module control.
+Marked 1 switch rules as full_case in process $proc$synth/nanomips_combined.v:180$40 in module alu.
+Removed 1 dead cases from process $proc$synth/nanomips_combined.v:0$36 in module regfile.
+Marked 1 switch rules as full_case in process $proc$synth/nanomips_combined.v:0$36 in module regfile.
+Removed 1 dead cases from process $proc$synth/nanomips_combined.v:0$33 in module regfile.
+Marked 1 switch rules as full_case in process $proc$synth/nanomips_combined.v:0$33 in module regfile.
+Marked 3 switch rules as full_case in process $proc$synth/nanomips_combined.v:155$13 in module regfile.
+Marked 2 switch rules as full_case in process $proc$synth/nanomips_combined.v:126$7 in module if_id_reg.
+Marked 1 switch rules as full_case in process $proc$synth/nanomips_combined.v:108$4 in module pc_reg.
+Removed 1 dead cases from process $proc$synth/nanomips_combined.v:99$3 in module pc_reg.
+Marked 1 switch rules as full_case in process $proc$synth/nanomips_combined.v:99$3 in module pc_reg.
+Removed a total of 5 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 34 redundant assignments.
+Promoted 25 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\mem_wb_reg.$proc$synth/nanomips_combined.v:942$103'.
+Found async reset \rst_n in `\ex_mem_reg.$proc$synth/nanomips_combined.v:774$83'.
+Found async reset \rst_n in `\id_ex_reg.$proc$synth/nanomips_combined.v:561$72'.
+Found async reset \rst_n in `\stage_if.$proc$synth/nanomips_combined.v:415$51'.
+Found async reset \rst_n in `\regfile.$proc$synth/nanomips_combined.v:155$13'.
+Found async reset \rst_n in `\if_id_reg.$proc$synth/nanomips_combined.v:126$7'.
+Found async reset \rst_n in `\pc_reg.$proc$synth/nanomips_combined.v:108$4'.
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 1 switch.
+<suppressed ~20 debug messages>
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\hazard.$proc$synth/nanomips_combined.v:1114$164'.
+     1/4: $2\fwd_b_sel[1:0]
+     2/4: $1\fwd_b_sel[1:0]
+     3/4: $2\fwd_a_sel[1:0]
+     4/4: $1\fwd_a_sel[1:0]
+Creating decoders for process `\mem_wb_reg.$proc$synth/nanomips_combined.v:942$103'.
+     1/5: $0\wb_mem_to_reg[0:0]
+     2/5: $0\wb_reg_write[0:0]
+     3/5: $0\wb_mem_data[15:0]
+     4/5: $0\wb_alu_result[15:0]
+     5/5: $0\wb_rd_addr[2:0]
+Creating decoders for process `\stage_mem.$proc$synth/nanomips_combined.v:891$94'.
+     1/1: $1\byte_en_reg[1:0]
+Creating decoders for process `\ex_mem_reg.$proc$synth/nanomips_combined.v:774$83'.
+     1/9: $0\mem_mem_to_reg[0:0]
+     2/9: $0\mem_reg_write[0:0]
+     3/9: $0\mem_mem_unsigned[0:0]
+     4/9: $0\mem_mem_byte[0:0]
+     5/9: $0\mem_mem_write[0:0]
+     6/9: $0\mem_mem_read[0:0]
+     7/9: $0\mem_store_data[15:0]
+     8/9: $0\mem_alu_result[15:0]
+     9/9: $0\mem_rd_addr[2:0]
+Creating decoders for process `\stage_ex.$proc$synth/nanomips_combined.v:689$75'.
+     1/1: $1\rt_fwd[15:0]
+Creating decoders for process `\stage_ex.$proc$synth/nanomips_combined.v:678$74'.
+     1/1: $1\rs_fwd[15:0]
+Creating decoders for process `\id_ex_reg.$proc$synth/nanomips_combined.v:561$72'.
+     1/19: $0\ex_link[0:0]
+     2/19: $0\ex_branch_ne[0:0]
+     3/19: $0\ex_branch[0:0]
+     4/19: $0\ex_mem_to_reg[0:0]
+     5/19: $0\ex_reg_write[0:0]
+     6/19: $0\ex_mem_unsigned[0:0]
+     7/19: $0\ex_mem_byte[0:0]
+     8/19: $0\ex_mem_write[0:0]
+     9/19: $0\ex_mem_read[0:0]
+    10/19: $0\ex_alu_src[0:0]
+    11/19: $0\ex_alu_op[3:0]
+    12/19: $0\ex_branch_offset[15:0]
+    13/19: $0\ex_pc_plus_2[15:0]
+    14/19: $0\ex_imm_ext[15:0]
+    15/19: $0\ex_rt_val[15:0]
+    16/19: $0\ex_rs_val[15:0]
+    17/19: $0\ex_rd_addr[2:0]
+    18/19: $0\ex_rt_addr[2:0]
+    19/19: $0\ex_rs_addr[2:0]
+Creating decoders for process `\stage_if.$proc$synth/nanomips_combined.v:415$51'.
+     1/1: $0\pc_plus_2_delayed[15:0]
+Creating decoders for process `\control.$proc$synth/nanomips_combined.v:235$50'.
+     1/16: $3\reg_write[0:0]
+     2/16: $2\link[0:0]
+     3/16: { $2\alu_op[3:0] $2\jump_reg[0:0] $2\reg_write[0:0] }
+     4/16: $1\jump_reg[0:0]
+     5/16: $1\alu_op[3:0]
+     6/16: $1\reg_write[0:0]
+     7/16: $1\link[0:0]
+     8/16: $1\jump[0:0]
+     9/16: $1\branch_ne[0:0]
+    10/16: $1\branch[0:0]
+    11/16: $1\mem_to_reg[0:0]
+    12/16: $1\mem_unsigned[0:0]
+    13/16: $1\mem_byte[0:0]
+    14/16: $1\mem_write[0:0]
+    15/16: $1\mem_read[0:0]
+    16/16: $1\alu_src[0:0]
+Creating decoders for process `\alu.$proc$synth/nanomips_combined.v:180$40'.
+     1/1: $1\result[15:0]
+Creating decoders for process `\regfile.$proc$synth/nanomips_combined.v:0$36'.
+     1/1: $1$mem2reg_rd$\regs$synth/nanomips_combined.v:167$12_DATA[15:0]$38
+Creating decoders for process `\regfile.$proc$synth/nanomips_combined.v:0$33'.
+     1/1: $1$mem2reg_rd$\regs$synth/nanomips_combined.v:164$11_DATA[15:0]$35
+Creating decoders for process `\regfile.$proc$synth/nanomips_combined.v:155$13'.
+     1/13: $2$mem2reg_wr$\regs$synth/nanomips_combined.v:159$10_ADDR[2:0]$21
+     2/13: $2$mem2reg_wr$\regs$synth/nanomips_combined.v:159$10_DATA[15:0]$22
+     3/13: $1$mem2reg_wr$\regs$synth/nanomips_combined.v:159$10_DATA[15:0]$18
+     4/13: $1$mem2reg_wr$\regs$synth/nanomips_combined.v:159$10_ADDR[2:0]$17
+     5/13: $1\i[31:0]
+     6/13: $0\regs[7][15:0]
+     7/13: $0\regs[6][15:0]
+     8/13: $0\regs[5][15:0]
+     9/13: $0\regs[4][15:0]
+    10/13: $0\regs[3][15:0]
+    11/13: $0\regs[2][15:0]
+    12/13: $0\regs[1][15:0]
+    13/13: $0\regs[0][15:0]
+Creating decoders for process `\if_id_reg.$proc$synth/nanomips_combined.v:126$7'.
+     1/2: $0\id_pc_plus_2[15:0]
+     2/2: $0\id_instr[15:0]
+Creating decoders for process `\pc_reg.$proc$synth/nanomips_combined.v:108$4'.
+     1/1: $0\pc[15:0]
+Creating decoders for process `\pc_reg.$proc$synth/nanomips_combined.v:99$3'.
+     1/1: $1\pc_next[15:0]
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\hazard.\fwd_a_sel' from process `\hazard.$proc$synth/nanomips_combined.v:1114$164'.
+No latch inferred for signal `\hazard.\fwd_b_sel' from process `\hazard.$proc$synth/nanomips_combined.v:1114$164'.
+No latch inferred for signal `\stage_mem.\byte_en_reg' from process `\stage_mem.$proc$synth/nanomips_combined.v:891$94'.
+No latch inferred for signal `\stage_ex.\rt_fwd' from process `\stage_ex.$proc$synth/nanomips_combined.v:689$75'.
+No latch inferred for signal `\stage_ex.\rs_fwd' from process `\stage_ex.$proc$synth/nanomips_combined.v:678$74'.
+No latch inferred for signal `\control.\reg_write' from process `\control.$proc$synth/nanomips_combined.v:235$50'.
+No latch inferred for signal `\control.\alu_op' from process `\control.$proc$synth/nanomips_combined.v:235$50'.
+No latch inferred for signal `\control.\alu_src' from process `\control.$proc$synth/nanomips_combined.v:235$50'.
+No latch inferred for signal `\control.\mem_read' from process `\control.$proc$synth/nanomips_combined.v:235$50'.
+No latch inferred for signal `\control.\mem_write' from process `\control.$proc$synth/nanomips_combined.v:235$50'.
+No latch inferred for signal `\control.\mem_byte' from process `\control.$proc$synth/nanomips_combined.v:235$50'.
+No latch inferred for signal `\control.\mem_unsigned' from process `\control.$proc$synth/nanomips_combined.v:235$50'.
+No latch inferred for signal `\control.\mem_to_reg' from process `\control.$proc$synth/nanomips_combined.v:235$50'.
+No latch inferred for signal `\control.\branch' from process `\control.$proc$synth/nanomips_combined.v:235$50'.
+No latch inferred for signal `\control.\branch_ne' from process `\control.$proc$synth/nanomips_combined.v:235$50'.
+No latch inferred for signal `\control.\jump' from process `\control.$proc$synth/nanomips_combined.v:235$50'.
+No latch inferred for signal `\control.\jump_reg' from process `\control.$proc$synth/nanomips_combined.v:235$50'.
+No latch inferred for signal `\control.\link' from process `\control.$proc$synth/nanomips_combined.v:235$50'.
+No latch inferred for signal `\alu.\result' from process `\alu.$proc$synth/nanomips_combined.v:180$40'.
+No latch inferred for signal `\regfile.$mem2reg_rd$\regs$synth/nanomips_combined.v:167$12_DATA' from process `\regfile.$proc$synth/nanomips_combined.v:0$36'.
+No latch inferred for signal `\regfile.$mem2reg_rd$\regs$synth/nanomips_combined.v:164$11_DATA' from process `\regfile.$proc$synth/nanomips_combined.v:0$33'.
+No latch inferred for signal `\pc_reg.\pc_next' from process `\pc_reg.$proc$synth/nanomips_combined.v:99$3'.
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\mem_wb_reg.\wb_rd_addr' using process `\mem_wb_reg.$proc$synth/nanomips_combined.v:942$103'.
+  created $adff cell `$procdff$686' with positive edge clock and negative level reset.
+Creating register for signal `\mem_wb_reg.\wb_reg_write' using process `\mem_wb_reg.$proc$synth/nanomips_combined.v:942$103'.
+  created $adff cell `$procdff$687' with positive edge clock and negative level reset.
+Creating register for signal `\mem_wb_reg.\wb_alu_result' using process `\mem_wb_reg.$proc$synth/nanomips_combined.v:942$103'.
+  created $adff cell `$procdff$688' with positive edge clock and negative level reset.
+Creating register for signal `\mem_wb_reg.\wb_mem_data' using process `\mem_wb_reg.$proc$synth/nanomips_combined.v:942$103'.
+  created $adff cell `$procdff$689' with positive edge clock and negative level reset.
+Creating register for signal `\mem_wb_reg.\wb_mem_to_reg' using process `\mem_wb_reg.$proc$synth/nanomips_combined.v:942$103'.
+  created $adff cell `$procdff$690' with positive edge clock and negative level reset.
+Creating register for signal `\ex_mem_reg.\mem_rd_addr' using process `\ex_mem_reg.$proc$synth/nanomips_combined.v:774$83'.
+  created $adff cell `$procdff$691' with positive edge clock and negative level reset.
+Creating register for signal `\ex_mem_reg.\mem_alu_result' using process `\ex_mem_reg.$proc$synth/nanomips_combined.v:774$83'.
+  created $adff cell `$procdff$692' with positive edge clock and negative level reset.
+Creating register for signal `\ex_mem_reg.\mem_store_data' using process `\ex_mem_reg.$proc$synth/nanomips_combined.v:774$83'.
+  created $adff cell `$procdff$693' with positive edge clock and negative level reset.
+Creating register for signal `\ex_mem_reg.\mem_mem_read' using process `\ex_mem_reg.$proc$synth/nanomips_combined.v:774$83'.
+  created $adff cell `$procdff$694' with positive edge clock and negative level reset.
+Creating register for signal `\ex_mem_reg.\mem_mem_write' using process `\ex_mem_reg.$proc$synth/nanomips_combined.v:774$83'.
+  created $adff cell `$procdff$695' with positive edge clock and negative level reset.
+Creating register for signal `\ex_mem_reg.\mem_mem_byte' using process `\ex_mem_reg.$proc$synth/nanomips_combined.v:774$83'.
+  created $adff cell `$procdff$696' with positive edge clock and negative level reset.
+Creating register for signal `\ex_mem_reg.\mem_mem_unsigned' using process `\ex_mem_reg.$proc$synth/nanomips_combined.v:774$83'.
+  created $adff cell `$procdff$697' with positive edge clock and negative level reset.
+Creating register for signal `\ex_mem_reg.\mem_reg_write' using process `\ex_mem_reg.$proc$synth/nanomips_combined.v:774$83'.
+  created $adff cell `$procdff$698' with positive edge clock and negative level reset.
+Creating register for signal `\ex_mem_reg.\mem_mem_to_reg' using process `\ex_mem_reg.$proc$synth/nanomips_combined.v:774$83'.
+  created $adff cell `$procdff$699' with positive edge clock and negative level reset.
+Creating register for signal `\id_ex_reg.\ex_rs_addr' using process `\id_ex_reg.$proc$synth/nanomips_combined.v:561$72'.
+  created $adff cell `$procdff$700' with positive edge clock and negative level reset.
+Creating register for signal `\id_ex_reg.\ex_rt_addr' using process `\id_ex_reg.$proc$synth/nanomips_combined.v:561$72'.
+  created $adff cell `$procdff$701' with positive edge clock and negative level reset.
+Creating register for signal `\id_ex_reg.\ex_rd_addr' using process `\id_ex_reg.$proc$synth/nanomips_combined.v:561$72'.
+  created $adff cell `$procdff$702' with positive edge clock and negative level reset.
+Creating register for signal `\id_ex_reg.\ex_rs_val' using process `\id_ex_reg.$proc$synth/nanomips_combined.v:561$72'.
+  created $adff cell `$procdff$703' with positive edge clock and negative level reset.
+Creating register for signal `\id_ex_reg.\ex_rt_val' using process `\id_ex_reg.$proc$synth/nanomips_combined.v:561$72'.
+  created $adff cell `$procdff$704' with positive edge clock and negative level reset.
+Creating register for signal `\id_ex_reg.\ex_imm_ext' using process `\id_ex_reg.$proc$synth/nanomips_combined.v:561$72'.
+  created $adff cell `$procdff$705' with positive edge clock and negative level reset.
+Creating register for signal `\id_ex_reg.\ex_pc_plus_2' using process `\id_ex_reg.$proc$synth/nanomips_combined.v:561$72'.
+  created $adff cell `$procdff$706' with positive edge clock and negative level reset.
+Creating register for signal `\id_ex_reg.\ex_branch_offset' using process `\id_ex_reg.$proc$synth/nanomips_combined.v:561$72'.
+  created $adff cell `$procdff$707' with positive edge clock and negative level reset.
+Creating register for signal `\id_ex_reg.\ex_alu_op' using process `\id_ex_reg.$proc$synth/nanomips_combined.v:561$72'.
+  created $adff cell `$procdff$708' with positive edge clock and negative level reset.
+Creating register for signal `\id_ex_reg.\ex_alu_src' using process `\id_ex_reg.$proc$synth/nanomips_combined.v:561$72'.
+  created $adff cell `$procdff$709' with positive edge clock and negative level reset.
+Creating register for signal `\id_ex_reg.\ex_mem_read' using process `\id_ex_reg.$proc$synth/nanomips_combined.v:561$72'.
+  created $adff cell `$procdff$710' with positive edge clock and negative level reset.
+Creating register for signal `\id_ex_reg.\ex_mem_write' using process `\id_ex_reg.$proc$synth/nanomips_combined.v:561$72'.
+  created $adff cell `$procdff$711' with positive edge clock and negative level reset.
+Creating register for signal `\id_ex_reg.\ex_mem_byte' using process `\id_ex_reg.$proc$synth/nanomips_combined.v:561$72'.
+  created $adff cell `$procdff$712' with positive edge clock and negative level reset.
+Creating register for signal `\id_ex_reg.\ex_mem_unsigned' using process `\id_ex_reg.$proc$synth/nanomips_combined.v:561$72'.
+  created $adff cell `$procdff$713' with positive edge clock and negative level reset.
+Creating register for signal `\id_ex_reg.\ex_reg_write' using process `\id_ex_reg.$proc$synth/nanomips_combined.v:561$72'.
+  created $adff cell `$procdff$714' with positive edge clock and negative level reset.
+Creating register for signal `\id_ex_reg.\ex_mem_to_reg' using process `\id_ex_reg.$proc$synth/nanomips_combined.v:561$72'.
+  created $adff cell `$procdff$715' with positive edge clock and negative level reset.
+Creating register for signal `\id_ex_reg.\ex_branch' using process `\id_ex_reg.$proc$synth/nanomips_combined.v:561$72'.
+  created $adff cell `$procdff$716' with positive edge clock and negative level reset.
+Creating register for signal `\id_ex_reg.\ex_branch_ne' using process `\id_ex_reg.$proc$synth/nanomips_combined.v:561$72'.
+  created $adff cell `$procdff$717' with positive edge clock and negative level reset.
+Creating register for signal `\id_ex_reg.\ex_link' using process `\id_ex_reg.$proc$synth/nanomips_combined.v:561$72'.
+  created $adff cell `$procdff$718' with positive edge clock and negative level reset.
+Creating register for signal `\stage_if.\pc_plus_2_delayed' using process `\stage_if.$proc$synth/nanomips_combined.v:415$51'.
+  created $adff cell `$procdff$719' with positive edge clock and negative level reset.
+Creating register for signal `\regfile.\i' using process `\regfile.$proc$synth/nanomips_combined.v:155$13'.
+  created $adff cell `$procdff$720' with positive edge clock and negative level reset.
+Creating register for signal `\regfile.\regs[0]' using process `\regfile.$proc$synth/nanomips_combined.v:155$13'.
+  created $adff cell `$procdff$721' with positive edge clock and negative level reset.
+Creating register for signal `\regfile.\regs[1]' using process `\regfile.$proc$synth/nanomips_combined.v:155$13'.
+  created $adff cell `$procdff$722' with positive edge clock and negative level reset.
+Creating register for signal `\regfile.\regs[2]' using process `\regfile.$proc$synth/nanomips_combined.v:155$13'.
+  created $adff cell `$procdff$723' with positive edge clock and negative level reset.
+Creating register for signal `\regfile.\regs[3]' using process `\regfile.$proc$synth/nanomips_combined.v:155$13'.
+  created $adff cell `$procdff$724' with positive edge clock and negative level reset.
+Creating register for signal `\regfile.\regs[4]' using process `\regfile.$proc$synth/nanomips_combined.v:155$13'.
+  created $adff cell `$procdff$725' with positive edge clock and negative level reset.
+Creating register for signal `\regfile.\regs[5]' using process `\regfile.$proc$synth/nanomips_combined.v:155$13'.
+  created $adff cell `$procdff$726' with positive edge clock and negative level reset.
+Creating register for signal `\regfile.\regs[6]' using process `\regfile.$proc$synth/nanomips_combined.v:155$13'.
+  created $adff cell `$procdff$727' with positive edge clock and negative level reset.
+Creating register for signal `\regfile.\regs[7]' using process `\regfile.$proc$synth/nanomips_combined.v:155$13'.
+  created $adff cell `$procdff$728' with positive edge clock and negative level reset.
+Creating register for signal `\regfile.$mem2reg_wr$\regs$synth/nanomips_combined.v:159$10_ADDR' using process `\regfile.$proc$synth/nanomips_combined.v:155$13'.
+  created $adff cell `$procdff$729' with positive edge clock and negative level reset.
+Creating register for signal `\regfile.$mem2reg_wr$\regs$synth/nanomips_combined.v:159$10_DATA' using process `\regfile.$proc$synth/nanomips_combined.v:155$13'.
+  created $adff cell `$procdff$730' with positive edge clock and negative level reset.
+Creating register for signal `\if_id_reg.\id_instr' using process `\if_id_reg.$proc$synth/nanomips_combined.v:126$7'.
+  created $adff cell `$procdff$731' with positive edge clock and negative level reset.
+Creating register for signal `\if_id_reg.\id_pc_plus_2' using process `\if_id_reg.$proc$synth/nanomips_combined.v:126$7'.
+  created $adff cell `$procdff$732' with positive edge clock and negative level reset.
+Creating register for signal `\pc_reg.\pc' using process `\pc_reg.$proc$synth/nanomips_combined.v:108$4'.
+  created $adff cell `$procdff$733' with positive edge clock and negative level reset.
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 4 empty switches in `\hazard.$proc$synth/nanomips_combined.v:1114$164'.
+Removing empty process `hazard.$proc$synth/nanomips_combined.v:1114$164'.
+Removing empty process `mem_wb_reg.$proc$synth/nanomips_combined.v:942$103'.
+Found and cleaned up 1 empty switch in `\stage_mem.$proc$synth/nanomips_combined.v:891$94'.
+Removing empty process `stage_mem.$proc$synth/nanomips_combined.v:891$94'.
+Found and cleaned up 1 empty switch in `\ex_mem_reg.$proc$synth/nanomips_combined.v:774$83'.
+Removing empty process `ex_mem_reg.$proc$synth/nanomips_combined.v:774$83'.
+Found and cleaned up 1 empty switch in `\stage_ex.$proc$synth/nanomips_combined.v:689$75'.
+Removing empty process `stage_ex.$proc$synth/nanomips_combined.v:689$75'.
+Found and cleaned up 1 empty switch in `\stage_ex.$proc$synth/nanomips_combined.v:678$74'.
+Removing empty process `stage_ex.$proc$synth/nanomips_combined.v:678$74'.
+Found and cleaned up 1 empty switch in `\id_ex_reg.$proc$synth/nanomips_combined.v:561$72'.
+Removing empty process `id_ex_reg.$proc$synth/nanomips_combined.v:561$72'.
+Removing empty process `stage_if.$proc$synth/nanomips_combined.v:415$51'.
+Found and cleaned up 3 empty switches in `\control.$proc$synth/nanomips_combined.v:235$50'.
+Removing empty process `control.$proc$synth/nanomips_combined.v:235$50'.
+Found and cleaned up 1 empty switch in `\alu.$proc$synth/nanomips_combined.v:180$40'.
+Removing empty process `alu.$proc$synth/nanomips_combined.v:180$40'.
+Found and cleaned up 1 empty switch in `\regfile.$proc$synth/nanomips_combined.v:0$36'.
+Removing empty process `regfile.$proc$synth/nanomips_combined.v:0$36'.
+Found and cleaned up 1 empty switch in `\regfile.$proc$synth/nanomips_combined.v:0$33'.
+Removing empty process `regfile.$proc$synth/nanomips_combined.v:0$33'.
+Found and cleaned up 2 empty switches in `\regfile.$proc$synth/nanomips_combined.v:155$13'.
+Removing empty process `regfile.$proc$synth/nanomips_combined.v:155$13'.
+Found and cleaned up 2 empty switches in `\if_id_reg.$proc$synth/nanomips_combined.v:126$7'.
+Removing empty process `if_id_reg.$proc$synth/nanomips_combined.v:126$7'.
+Found and cleaned up 1 empty switch in `\pc_reg.$proc$synth/nanomips_combined.v:108$4'.
+Removing empty process `pc_reg.$proc$synth/nanomips_combined.v:108$4'.
+Found and cleaned up 1 empty switch in `\pc_reg.$proc$synth/nanomips_combined.v:99$3'.
+Removing empty process `pc_reg.$proc$synth/nanomips_combined.v:99$3'.
+Cleaned up 21 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module nanomips_core.
+Optimizing module hazard.
+<suppressed ~20 debug messages>
+Optimizing module stage_wb.
+Optimizing module mem_wb_reg.
+Optimizing module stage_mem.
+Optimizing module ex_mem_reg.
+Optimizing module stage_ex.
+Optimizing module id_ex_reg.
+Optimizing module stage_id.
+Optimizing module stage_if.
+Optimizing module control.
+<suppressed ~14 debug messages>
+Optimizing module alu.
+<suppressed ~2 debug messages>
+Optimizing module regfile.
+<suppressed ~6 debug messages>
+Optimizing module if_id_reg.
+<suppressed ~2 debug messages>
+Optimizing module pc_reg.
+<suppressed ~2 debug messages>
+
+yosys> flatten
+
+4. Executing FLATTEN pass (flatten design).
+Deleting now unused module hazard.
+Deleting now unused module stage_wb.
+Deleting now unused module mem_wb_reg.
+Deleting now unused module stage_mem.
+Deleting now unused module ex_mem_reg.
+Deleting now unused module stage_ex.
+Deleting now unused module id_ex_reg.
+Deleting now unused module stage_id.
+Deleting now unused module stage_if.
+Deleting now unused module control.
+Deleting now unused module alu.
+Deleting now unused module regfile.
+Deleting now unused module if_id_reg.
+Deleting now unused module pc_reg.
+<suppressed ~14 debug messages>
+
+yosys> opt -purge
+
+5. Executing OPT pass (performing simple optimizations).
+
+5.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module nanomips_core.
+<suppressed ~9 debug messages>
+
+5.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\nanomips_core'.
+<suppressed ~738 debug messages>
+Removed a total of 246 cells.
+
+5.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \nanomips_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $flatten\u_stage_id.\u_regfile.$procmux$599.
+    dead port 2/2 on $mux $flatten\u_stage_id.\u_regfile.$procmux$599.
+    dead port 1/2 on $mux $flatten\u_stage_id.\u_regfile.$procmux$596.
+    dead port 2/2 on $mux $flatten\u_stage_id.\u_regfile.$procmux$596.
+    dead port 8/9 on $pmux $flatten\u_stage_id.\u_regfile.$procmux$586.
+    dead port 8/9 on $pmux $flatten\u_stage_id.\u_regfile.$procmux$577.
+    dead port 2/2 on $mux $flatten\u_stage_id.\u_control.$procmux$342.
+    dead port 2/2 on $mux $flatten\u_stage_id.\u_control.$procmux$324.
+    dead port 2/2 on $mux $flatten\u_stage_id.\u_control.$procmux$319.
+    dead port 1/2 on $mux $flatten\u_hazard.$procmux$207.
+    dead port 1/2 on $mux $flatten\u_hazard.$procmux$216.
+Removed 11 multiplexer ports.
+<suppressed ~50 debug messages>
+
+5.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \nanomips_core.
+    New ctrl vector for $pmux cell $flatten\u_stage_id.\u_control.$procmux$497: { $auto$opt_reduce.cc:134:opt_pmux$737 $auto$opt_reduce.cc:134:opt_pmux$735 }
+    New ctrl vector for $pmux cell $flatten\u_stage_id.\u_control.$procmux$480: { $flatten\u_stage_id.\u_control.$procmux$553_CMP $auto$opt_reduce.cc:134:opt_pmux$739 }
+    New ctrl vector for $pmux cell $flatten\u_stage_id.\u_control.$procmux$463: { $auto$opt_reduce.cc:134:opt_pmux$743 $auto$opt_reduce.cc:134:opt_pmux$741 }
+    New ctrl vector for $pmux cell $flatten\u_stage_id.\u_control.$procmux$446: { $auto$opt_reduce.cc:134:opt_pmux$747 $auto$opt_reduce.cc:134:opt_pmux$745 }
+    New ctrl vector for $pmux cell $flatten\u_stage_id.\u_control.$procmux$429: { $flatten\u_stage_id.$eq$synth/nanomips_combined.v:452$57_Y $auto$opt_reduce.cc:134:opt_pmux$749 }
+    New ctrl vector for $pmux cell $flatten\u_stage_id.\u_control.$procmux$412: { $auto$opt_reduce.cc:134:opt_pmux$751 $flatten\u_stage_id.\u_control.$procmux$549_CMP }
+    New ctrl vector for $pmux cell $flatten\u_stage_id.\u_control.$procmux$395: { $auto$opt_reduce.cc:134:opt_pmux$753 $flatten\u_stage_id.\u_control.$procmux$549_CMP }
+    New ctrl vector for $pmux cell $flatten\u_stage_id.\u_control.$procmux$378: { $flatten\u_stage_id.\u_control.$procmux$564_CMP $auto$opt_reduce.cc:134:opt_pmux$757 $auto$opt_reduce.cc:134:opt_pmux$755 $flatten\u_stage_id.\u_control.$procmux$549_CMP }
+    New ctrl vector for $pmux cell $flatten\u_stage_id.\u_control.$procmux$361: { $flatten\u_stage_id.\u_control.$procmux$564_CMP $flatten\u_stage_id.$eq$synth/nanomips_combined.v:467$64_Y $flatten\u_stage_id.$eq$synth/nanomips_combined.v:467$65_Y $flatten\u_stage_id.$eq$synth/nanomips_combined.v:467$67_Y $flatten\u_stage_id.\u_control.$procmux$559_CMP $flatten\u_stage_id.\u_control.$procmux$558_CMP $flatten\u_stage_id.$eq$synth/nanomips_combined.v:468$69_Y $auto$opt_reduce.cc:134:opt_pmux$761 $auto$opt_reduce.cc:134:opt_pmux$759 }
+    New ctrl vector for $pmux cell $flatten\u_stage_id.\u_control.$procmux$344: { $flatten\u_stage_id.\u_control.$procmux$564_CMP $auto$opt_reduce.cc:134:opt_pmux$763 }
+    New ctrl vector for $pmux cell $flatten\u_stage_id.\u_control.$procmux$548: { $auto$opt_reduce.cc:134:opt_pmux$767 $auto$opt_reduce.cc:134:opt_pmux$765 }
+    New ctrl vector for $pmux cell $flatten\u_stage_id.\u_control.$procmux$531: { $auto$opt_reduce.cc:134:opt_pmux$771 $auto$opt_reduce.cc:134:opt_pmux$769 }
+    New ctrl vector for $pmux cell $flatten\u_stage_ex.\alu_inst.$procmux$566: { $flatten\u_stage_ex.\alu_inst.$procmux$576_CMP $flatten\u_stage_ex.\alu_inst.$procmux$575_CMP $flatten\u_stage_ex.\alu_inst.$procmux$574_CMP $flatten\u_stage_ex.\alu_inst.$procmux$573_CMP $flatten\u_stage_ex.\alu_inst.$procmux$572_CMP $flatten\u_stage_ex.\alu_inst.$procmux$571_CMP $flatten\u_stage_ex.\alu_inst.$procmux$570_CMP $flatten\u_stage_ex.\alu_inst.$procmux$568_CMP $auto$opt_reduce.cc:134:opt_pmux$773 }
+    New ctrl vector for $pmux cell $flatten\u_stage_id.\u_control.$procmux$514: { $auto$opt_reduce.cc:134:opt_pmux$777 $auto$opt_reduce.cc:134:opt_pmux$775 }
+  Optimizing cells in module \nanomips_core.
+Performed a total of 14 changes.
+
+5.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\nanomips_core'.
+<suppressed ~30 debug messages>
+Removed a total of 10 cells.
+
+5.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $flatten\u_stage_if.\u_pc_reg.$procdff$733 ($adff) from module nanomips_core (D = \u_stage_if.u_pc_reg.pc_next, Q = \u_stage_if.u_pc_reg.pc).
+Adding EN signal on $flatten\u_if_id_reg.$procdff$732 ($adff) from module nanomips_core (D = $flatten\u_if_id_reg.$procmux$672_Y, Q = \u_if_id_reg.id_pc_plus_2).
+Adding EN signal on $flatten\u_if_id_reg.$procdff$731 ($adff) from module nanomips_core (D = $flatten\u_if_id_reg.$procmux$677_Y, Q = \u_if_id_reg.id_instr).
+Handling D = Q on $flatten\u_stage_id.\u_regfile.$procdff$720 ($adff) from module nanomips_core (removing D path).
+Adding EN signal on $flatten\u_stage_id.\u_regfile.$procdff$721 ($adff) from module nanomips_core (D = \u_stage_id.u_regfile.rd_data, Q = \u_stage_id.u_regfile.regs[0]).
+Adding EN signal on $flatten\u_stage_id.\u_regfile.$procdff$722 ($adff) from module nanomips_core (D = \u_stage_id.u_regfile.rd_data, Q = \u_stage_id.u_regfile.regs[1]).
+Adding EN signal on $flatten\u_stage_id.\u_regfile.$procdff$723 ($adff) from module nanomips_core (D = \u_stage_id.u_regfile.rd_data, Q = \u_stage_id.u_regfile.regs[2]).
+Adding EN signal on $flatten\u_stage_id.\u_regfile.$procdff$724 ($adff) from module nanomips_core (D = \u_stage_id.u_regfile.rd_data, Q = \u_stage_id.u_regfile.regs[3]).
+Adding EN signal on $flatten\u_stage_id.\u_regfile.$procdff$725 ($adff) from module nanomips_core (D = \u_stage_id.u_regfile.rd_data, Q = \u_stage_id.u_regfile.regs[4]).
+Adding EN signal on $flatten\u_stage_id.\u_regfile.$procdff$726 ($adff) from module nanomips_core (D = \u_stage_id.u_regfile.rd_data, Q = \u_stage_id.u_regfile.regs[5]).
+Adding EN signal on $flatten\u_stage_id.\u_regfile.$procdff$727 ($adff) from module nanomips_core (D = \u_stage_id.u_regfile.rd_data, Q = \u_stage_id.u_regfile.regs[6]).
+Adding EN signal on $flatten\u_stage_id.\u_regfile.$procdff$728 ($adff) from module nanomips_core (D = \u_stage_id.u_regfile.rd_data, Q = \u_stage_id.u_regfile.regs[7]).
+Setting constant 0-bit at position 0 on $flatten\u_stage_id.\u_regfile.$procdff$720 ($dlatch) from module nanomips_core.
+Setting constant 0-bit at position 1 on $flatten\u_stage_id.\u_regfile.$procdff$720 ($dlatch) from module nanomips_core.
+Setting constant 0-bit at position 2 on $flatten\u_stage_id.\u_regfile.$procdff$720 ($dlatch) from module nanomips_core.
+Setting constant 1-bit at position 3 on $flatten\u_stage_id.\u_regfile.$procdff$720 ($dlatch) from module nanomips_core.
+Setting constant 0-bit at position 4 on $flatten\u_stage_id.\u_regfile.$procdff$720 ($dlatch) from module nanomips_core.
+Setting constant 0-bit at position 5 on $flatten\u_stage_id.\u_regfile.$procdff$720 ($dlatch) from module nanomips_core.
+Setting constant 0-bit at position 6 on $flatten\u_stage_id.\u_regfile.$procdff$720 ($dlatch) from module nanomips_core.
+Setting constant 0-bit at position 7 on $flatten\u_stage_id.\u_regfile.$procdff$720 ($dlatch) from module nanomips_core.
+Setting constant 0-bit at position 8 on $flatten\u_stage_id.\u_regfile.$procdff$720 ($dlatch) from module nanomips_core.
+Setting constant 0-bit at position 9 on $flatten\u_stage_id.\u_regfile.$procdff$720 ($dlatch) from module nanomips_core.
+Setting constant 0-bit at position 10 on $flatten\u_stage_id.\u_regfile.$procdff$720 ($dlatch) from module nanomips_core.
+Setting constant 0-bit at position 11 on $flatten\u_stage_id.\u_regfile.$procdff$720 ($dlatch) from module nanomips_core.
+Setting constant 0-bit at position 12 on $flatten\u_stage_id.\u_regfile.$procdff$720 ($dlatch) from module nanomips_core.
+Setting constant 0-bit at position 13 on $flatten\u_stage_id.\u_regfile.$procdff$720 ($dlatch) from module nanomips_core.
+Setting constant 0-bit at position 14 on $flatten\u_stage_id.\u_regfile.$procdff$720 ($dlatch) from module nanomips_core.
+Setting constant 0-bit at position 15 on $flatten\u_stage_id.\u_regfile.$procdff$720 ($dlatch) from module nanomips_core.
+Setting constant 0-bit at position 16 on $flatten\u_stage_id.\u_regfile.$procdff$720 ($dlatch) from module nanomips_core.
+Setting constant 0-bit at position 17 on $flatten\u_stage_id.\u_regfile.$procdff$720 ($dlatch) from module nanomips_core.
+Setting constant 0-bit at position 18 on $flatten\u_stage_id.\u_regfile.$procdff$720 ($dlatch) from module nanomips_core.
+Setting constant 0-bit at position 19 on $flatten\u_stage_id.\u_regfile.$procdff$720 ($dlatch) from module nanomips_core.
+Setting constant 0-bit at position 20 on $flatten\u_stage_id.\u_regfile.$procdff$720 ($dlatch) from module nanomips_core.
+Setting constant 0-bit at position 21 on $flatten\u_stage_id.\u_regfile.$procdff$720 ($dlatch) from module nanomips_core.
+Setting constant 0-bit at position 22 on $flatten\u_stage_id.\u_regfile.$procdff$720 ($dlatch) from module nanomips_core.
+Setting constant 0-bit at position 23 on $flatten\u_stage_id.\u_regfile.$procdff$720 ($dlatch) from module nanomips_core.
+Setting constant 0-bit at position 24 on $flatten\u_stage_id.\u_regfile.$procdff$720 ($dlatch) from module nanomips_core.
+Setting constant 0-bit at position 25 on $flatten\u_stage_id.\u_regfile.$procdff$720 ($dlatch) from module nanomips_core.
+Setting constant 0-bit at position 26 on $flatten\u_stage_id.\u_regfile.$procdff$720 ($dlatch) from module nanomips_core.
+Setting constant 0-bit at position 27 on $flatten\u_stage_id.\u_regfile.$procdff$720 ($dlatch) from module nanomips_core.
+Setting constant 0-bit at position 28 on $flatten\u_stage_id.\u_regfile.$procdff$720 ($dlatch) from module nanomips_core.
+Setting constant 0-bit at position 29 on $flatten\u_stage_id.\u_regfile.$procdff$720 ($dlatch) from module nanomips_core.
+Setting constant 0-bit at position 30 on $flatten\u_stage_id.\u_regfile.$procdff$720 ($dlatch) from module nanomips_core.
+Setting constant 0-bit at position 31 on $flatten\u_stage_id.\u_regfile.$procdff$720 ($dlatch) from module nanomips_core.
+Setting constant 1-bit at position 0 on $flatten\u_stage_id.\u_regfile.$procdff$730 ($adff) from module nanomips_core.
+Setting constant 1-bit at position 1 on $flatten\u_stage_id.\u_regfile.$procdff$730 ($adff) from module nanomips_core.
+Setting constant 1-bit at position 2 on $flatten\u_stage_id.\u_regfile.$procdff$730 ($adff) from module nanomips_core.
+Setting constant 1-bit at position 3 on $flatten\u_stage_id.\u_regfile.$procdff$730 ($adff) from module nanomips_core.
+Setting constant 1-bit at position 4 on $flatten\u_stage_id.\u_regfile.$procdff$730 ($adff) from module nanomips_core.
+Setting constant 1-bit at position 5 on $flatten\u_stage_id.\u_regfile.$procdff$730 ($adff) from module nanomips_core.
+Setting constant 1-bit at position 6 on $flatten\u_stage_id.\u_regfile.$procdff$730 ($adff) from module nanomips_core.
+Setting constant 1-bit at position 7 on $flatten\u_stage_id.\u_regfile.$procdff$730 ($adff) from module nanomips_core.
+Setting constant 1-bit at position 8 on $flatten\u_stage_id.\u_regfile.$procdff$730 ($adff) from module nanomips_core.
+Setting constant 1-bit at position 9 on $flatten\u_stage_id.\u_regfile.$procdff$730 ($adff) from module nanomips_core.
+Setting constant 1-bit at position 10 on $flatten\u_stage_id.\u_regfile.$procdff$730 ($adff) from module nanomips_core.
+Setting constant 1-bit at position 11 on $flatten\u_stage_id.\u_regfile.$procdff$730 ($adff) from module nanomips_core.
+Setting constant 1-bit at position 12 on $flatten\u_stage_id.\u_regfile.$procdff$730 ($adff) from module nanomips_core.
+Setting constant 1-bit at position 13 on $flatten\u_stage_id.\u_regfile.$procdff$730 ($adff) from module nanomips_core.
+Setting constant 1-bit at position 14 on $flatten\u_stage_id.\u_regfile.$procdff$730 ($adff) from module nanomips_core.
+Setting constant 1-bit at position 15 on $flatten\u_stage_id.\u_regfile.$procdff$730 ($adff) from module nanomips_core.
+Setting constant 1-bit at position 0 on $flatten\u_stage_id.\u_regfile.$procdff$729 ($adff) from module nanomips_core.
+Setting constant 1-bit at position 1 on $flatten\u_stage_id.\u_regfile.$procdff$729 ($adff) from module nanomips_core.
+Setting constant 1-bit at position 2 on $flatten\u_stage_id.\u_regfile.$procdff$729 ($adff) from module nanomips_core.
+
+5.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \nanomips_core..
+Removed 28 unused cells and 785 unused wires.
+<suppressed ~299 debug messages>
+
+5.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module nanomips_core.
+
+5.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \nanomips_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~39 debug messages>
+
+5.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \nanomips_core.
+Performed a total of 0 changes.
+
+5.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\nanomips_core'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+5.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \nanomips_core..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+5.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module nanomips_core.
+
+5.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \nanomips_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~39 debug messages>
+
+5.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \nanomips_core.
+Performed a total of 0 changes.
+
+5.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\nanomips_core'.
+Removed a total of 0 cells.
+
+5.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \nanomips_core..
+
+5.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module nanomips_core.
+
+5.23. Finished OPT passes. (There is nothing left to do.)
+
+yosys> memory
+
+6. Executing MEMORY pass.
+
+6.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+6.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+6.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+6.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+6.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `$flatten\u_stage_id.\u_control.$auto$proc_rom.cc:150:do_switch$200'[0] in module `\nanomips_core': no output FF found.
+Checking read port address `$flatten\u_stage_id.\u_control.$auto$proc_rom.cc:150:do_switch$200'[0] in module `\nanomips_core': address FF has async set and/or reset, not supported.
+
+6.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \nanomips_core..
+
+6.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+6.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+6.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \nanomips_core..
+
+6.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+6.11. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory $flatten\u_stage_id.\u_control.$auto$proc_rom.cc:150:do_switch$200 in module \nanomips_core:
+  created 8 $dff cells and 0 static cells of width 6.
+  read interface: 0 $dff and 7 $mux cells.
+  write interface: 0 write mux blocks.
+
+yosys> opt
+
+7. Executing OPT pass (performing simple optimizations).
+
+7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module nanomips_core.
+
+7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\nanomips_core'.
+Removed a total of 0 cells.
+
+7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \nanomips_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~40 debug messages>
+
+7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \nanomips_core.
+Performed a total of 0 changes.
+
+7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\nanomips_core'.
+Removed a total of 0 cells.
+
+7.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \nanomips_core..
+Removed 0 unused cells and 8 unused wires.
+<suppressed ~1 debug messages>
+
+7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module nanomips_core.
+
+7.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \nanomips_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~40 debug messages>
+
+7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \nanomips_core.
+Performed a total of 0 changes.
+
+7.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\nanomips_core'.
+Removed a total of 0 cells.
+
+7.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \nanomips_core..
+
+7.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module nanomips_core.
+
+7.16. Finished OPT passes. (There is nothing left to do.)
+
+yosys> techmap
+
+8. Executing TECHMAP pass (map to technology primitives).
+
+8.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+8.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $reduce_and.
+Using template $paramod$d6eefa73b09c260984bb3ab238c3c05801fa9e82\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $adffe.
+Using extmapper simplemap for cells of type $adff.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=16:B_SIGNED=0:B_WIDTH=16:Y_WIDTH=16:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=16:B_SIGNED=0:B_WIDTH=16:Y_WIDTH=16:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=16:B_SIGNED=0:B_WIDTH=16:Y_WIDTH=16:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $paramod$c5c783b17ab1d780abfad8cfe6563a0a7b47a3b0\_90_pmux for cells of type $pmux.
+Using template $paramod$4d45682f6d5f8751d24fc75184ef72226da353f7\_90_pmux for cells of type $pmux.
+Using template $paramod$b3b6ac92d800c6f07aa48f510f923d86a674e5a7\_90_pmux for cells of type $pmux.
+Using template $paramod$504d7726e493b7d5a8a8ac16f387eb0143f8a853\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $ne.
+Running "alumacc" on wrapper $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=16:B_SIGNED=0:B_WIDTH=16:Y_WIDTH=16:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=16:B_SIGNED=0:B_WIDTH=16:Y_WIDTH=16:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=16:B_SIGNED=0:B_WIDTH=16:Y_WIDTH=16:394426c56d1a028ba8fdd5469b163e04011def47.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $xor.
+Running "alumacc" on wrapper $extern:wrap:$lt:A_SIGNED=1:A_WIDTH=16:B_SIGNED=1:B_WIDTH=16:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$lt:A_SIGNED=1:A_WIDTH=16:B_SIGNED=1:B_WIDTH=16:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$lt:A_SIGNED=1:A_WIDTH=16:B_SIGNED=1:B_WIDTH=16:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$lt:A_SIGNED=0:A_WIDTH=16:B_SIGNED=0:B_WIDTH=16:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$lt:A_SIGNED=0:A_WIDTH=16:B_SIGNED=0:B_WIDTH=16:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$lt:A_SIGNED=0:A_WIDTH=16:B_SIGNED=0:B_WIDTH=16:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $paramod$0d149ffe75563ef6fcc1a3dddc59d00af28651a7\_90_pmux for cells of type $pmux.
+Using template $paramod$a876638898967d80739dc9d406ac9c454ce625ec\_90_pmux for cells of type $pmux.
+Running "alumacc" on wrapper $extern:wrap:$le:A_SIGNED=0:A_WIDTH=16:B_SIGNED=0:B_WIDTH=16:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$le:A_SIGNED=0:A_WIDTH=16:B_SIGNED=0:B_WIDTH=16:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$le:A_SIGNED=0:A_WIDTH=16:B_SIGNED=0:B_WIDTH=16:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$ge:A_SIGNED=0:A_WIDTH=16:B_SIGNED=0:B_WIDTH=16:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$ge:A_SIGNED=0:A_WIDTH=16:B_SIGNED=0:B_WIDTH=16:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$ge:A_SIGNED=0:A_WIDTH=16:B_SIGNED=0:B_WIDTH=16:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $paramod$6df0329addda9228fcc2546de2aaf14ad26c98e1\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $not.
+Using template $paramod$d4c0c20b0ee59f495e14575c4397dc0a6dd9e8e6\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000010000 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~1519 debug messages>
+
+yosys> opt -fast
+
+9. Executing OPT pass (performing simple optimizations).
+
+9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module nanomips_core.
+<suppressed ~847 debug messages>
+
+9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\nanomips_core'.
+<suppressed ~1533 debug messages>
+Removed a total of 511 cells.
+
+9.3. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 0 on $auto$ff.cc:266:slice$2301 ($_DFF_PN0_) from module nanomips_core.
+
+9.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \nanomips_core..
+Removed 160 unused cells and 1329 unused wires.
+<suppressed ~161 debug messages>
+
+9.5. Rerunning OPT passes. (Removed registers in this run.)
+
+9.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module nanomips_core.
+<suppressed ~5 debug messages>
+
+9.7. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\nanomips_core'.
+Removed a total of 0 cells.
+
+9.8. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \nanomips_core..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+9.10. Finished fast OPT passes.
+
+yosys> abc -g cmos2
+
+10. Executing ABC pass (technology mapping using ABC).
+
+10.1. Extracting gate netlist of module `\nanomips_core' to `<abc-temp-dir>/input.blif'..
+Extracted 2272 gates and 2646 wires to a netlist network with 371 inputs and 239 outputs.
+
+10.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 6 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+10.1.2. Re-integrating ABC results.
+ABC RESULTS:               NOT cells:      433
+ABC RESULTS:               NOR cells:     1058
+ABC RESULTS:              NAND cells:     1272
+ABC RESULTS:        internal signals:     2036
+ABC RESULTS:           input signals:      371
+ABC RESULTS:          output signals:      239
+Removing temp directory.
+
+yosys> opt_clean -purge
+
+11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \nanomips_core..
+Removed 0 unused cells and 1211 unused wires.
+<suppressed ~46 debug messages>
+
+yosys> stat -width
+
+12. Printing statistics.
+
+=== nanomips_core ===
+
+   Number of wires:               2715
+   Number of wire bits:           3189
+   Number of public wires:          62
+   Number of public wire bits:     536
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               3105
+     $_DFFE_PN0N_                   16
+     $_DFFE_PN0P_                  143
+     $_DFFE_PN1P_                    1
+     $_DFF_PN0_                    181
+     $_DFF_PN1_                      1
+     $_NAND_                      1272
+     $_NOR_                       1058
+     $_NOT_                        433
+
+
+yosys> write_verilog -noattr synth/nanomips_netlist.v
+13. Executing Verilog backend.
+
+13.1. Executing BMUXMAP pass.
+
+13.2. Executing DEMUXMAP pass.
+Dumping module `\nanomips_core'.
+
+yosys> write_json    synth/nanomips_synth.json
+
+14. Executing JSON backend.
+
+yosys> exit
+
+Warnings: 1 unique messages, 1 total
+End of script. Logfile hash: d6eb8904db, CPU: user 0.89s system 0.00s, MEM: 29.91 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 29% 1x abc (0 sec), 19% 12x opt_expr (0 sec), ...

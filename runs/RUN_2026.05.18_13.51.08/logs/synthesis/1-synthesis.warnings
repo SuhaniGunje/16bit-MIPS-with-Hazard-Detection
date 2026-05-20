@@ -1,0 +1,89 @@
+Warning: Replacing memory \regs with list of registers. See /openlane/designs/mips_processor/rtl/core/regfile.v:17
+ABC: Warning: Detected 2 multi-output gates (for example, "sky130_fd_sc_hd__fa_1").
+Warning: Wire mips_processor.\imem_en is used but has no driver.
+Warning: Wire mips_processor.\imem_addr [10] is used but has no driver.
+Warning: Wire mips_processor.\imem_addr [9] is used but has no driver.
+Warning: Wire mips_processor.\imem_addr [8] is used but has no driver.
+Warning: Wire mips_processor.\imem_addr [7] is used but has no driver.
+Warning: Wire mips_processor.\imem_addr [6] is used but has no driver.
+Warning: Wire mips_processor.\imem_addr [5] is used but has no driver.
+Warning: Wire mips_processor.\imem_addr [4] is used but has no driver.
+Warning: Wire mips_processor.\imem_addr [3] is used but has no driver.
+Warning: Wire mips_processor.\imem_addr [2] is used but has no driver.
+Warning: Wire mips_processor.\imem_addr [1] is used but has no driver.
+Warning: Wire mips_processor.\imem_addr [0] is used but has no driver.
+Warning: Wire mips_processor.\dmem_we is used but has no driver.
+Warning: Wire mips_processor.\dmem_wdata [15] is used but has no driver.
+Warning: Wire mips_processor.\dmem_wdata [14] is used but has no driver.
+Warning: Wire mips_processor.\dmem_wdata [13] is used but has no driver.
+Warning: Wire mips_processor.\dmem_wdata [12] is used but has no driver.
+Warning: Wire mips_processor.\dmem_wdata [11] is used but has no driver.
+Warning: Wire mips_processor.\dmem_wdata [10] is used but has no driver.
+Warning: Wire mips_processor.\dmem_wdata [9] is used but has no driver.
+Warning: Wire mips_processor.\dmem_wdata [8] is used but has no driver.
+Warning: Wire mips_processor.\dmem_wdata [7] is used but has no driver.
+Warning: Wire mips_processor.\dmem_wdata [6] is used but has no driver.
+Warning: Wire mips_processor.\dmem_wdata [5] is used but has no driver.
+Warning: Wire mips_processor.\dmem_wdata [4] is used but has no driver.
+Warning: Wire mips_processor.\dmem_wdata [3] is used but has no driver.
+Warning: Wire mips_processor.\dmem_wdata [2] is used but has no driver.
+Warning: Wire mips_processor.\dmem_wdata [1] is used but has no driver.
+Warning: Wire mips_processor.\dmem_wdata [0] is used but has no driver.
+Warning: Wire mips_processor.\dmem_en is used but has no driver.
+Warning: Wire mips_processor.\dmem_byte_en [1] is used but has no driver.
+Warning: Wire mips_processor.\dmem_byte_en [0] is used but has no driver.
+Warning: Wire mips_processor.\dmem_addr [15] is used but has no driver.
+Warning: Wire mips_processor.\dmem_addr [14] is used but has no driver.
+Warning: Wire mips_processor.\dmem_addr [13] is used but has no driver.
+Warning: Wire mips_processor.\dmem_addr [12] is used but has no driver.
+Warning: Wire mips_processor.\dmem_addr [11] is used but has no driver.
+Warning: Wire mips_processor.\dmem_addr [10] is used but has no driver.
+Warning: Wire mips_processor.\dmem_addr [9] is used but has no driver.
+Warning: Wire mips_processor.\dmem_addr [8] is used but has no driver.
+Warning: Wire mips_processor.\dmem_addr [7] is used but has no driver.
+Warning: Wire mips_processor.\dmem_addr [6] is used but has no driver.
+Warning: Wire mips_processor.\dmem_addr [5] is used but has no driver.
+Warning: Wire mips_processor.\dmem_addr [4] is used but has no driver.
+Warning: Wire mips_processor.\dmem_addr [3] is used but has no driver.
+Warning: Wire mips_processor.\dmem_addr [2] is used but has no driver.
+Warning: Wire mips_processor.\dmem_addr [1] is used but has no driver.
+Warning: Wire mips_processor.\dmem_addr [0] is used but has no driver.
+Warning: Wire mips_processor.\dbg_stall is used but has no driver.
+Warning: Wire mips_processor.\dbg_reg_write is used but has no driver.
+Warning: Wire mips_processor.\dbg_pc [15] is used but has no driver.
+Warning: Wire mips_processor.\dbg_pc [14] is used but has no driver.
+Warning: Wire mips_processor.\dbg_pc [13] is used but has no driver.
+Warning: Wire mips_processor.\dbg_pc [12] is used but has no driver.
+Warning: Wire mips_processor.\dbg_pc [11] is used but has no driver.
+Warning: Wire mips_processor.\dbg_pc [10] is used but has no driver.
+Warning: Wire mips_processor.\dbg_pc [9] is used but has no driver.
+Warning: Wire mips_processor.\dbg_pc [8] is used but has no driver.
+Warning: Wire mips_processor.\dbg_pc [7] is used but has no driver.
+Warning: Wire mips_processor.\dbg_pc [6] is used but has no driver.
+Warning: Wire mips_processor.\dbg_pc [5] is used but has no driver.
+Warning: Wire mips_processor.\dbg_pc [4] is used but has no driver.
+Warning: Wire mips_processor.\dbg_pc [3] is used but has no driver.
+Warning: Wire mips_processor.\dbg_pc [2] is used but has no driver.
+Warning: Wire mips_processor.\dbg_pc [1] is used but has no driver.
+Warning: Wire mips_processor.\dbg_pc [0] is used but has no driver.
+Warning: Wire mips_processor.\dbg_mem_write is used but has no driver.
+Warning: Wire mips_processor.\dbg_mem_read is used but has no driver.
+Warning: Wire mips_processor.\dbg_jump is used but has no driver.
+Warning: Wire mips_processor.\dbg_instr [15] is used but has no driver.
+Warning: Wire mips_processor.\dbg_instr [14] is used but has no driver.
+Warning: Wire mips_processor.\dbg_instr [13] is used but has no driver.
+Warning: Wire mips_processor.\dbg_instr [12] is used but has no driver.
+Warning: Wire mips_processor.\dbg_instr [11] is used but has no driver.
+Warning: Wire mips_processor.\dbg_instr [10] is used but has no driver.
+Warning: Wire mips_processor.\dbg_instr [9] is used but has no driver.
+Warning: Wire mips_processor.\dbg_instr [8] is used but has no driver.
+Warning: Wire mips_processor.\dbg_instr [7] is used but has no driver.
+Warning: Wire mips_processor.\dbg_instr [6] is used but has no driver.
+Warning: Wire mips_processor.\dbg_instr [5] is used but has no driver.
+Warning: Wire mips_processor.\dbg_instr [4] is used but has no driver.
+Warning: Wire mips_processor.\dbg_instr [3] is used but has no driver.
+Warning: Wire mips_processor.\dbg_instr [2] is used but has no driver.
+Warning: Wire mips_processor.\dbg_instr [1] is used but has no driver.
+Warning: Wire mips_processor.\dbg_instr [0] is used but has no driver.
+Warning: Wire mips_processor.\dbg_branch_taken is used but has no driver.
+Warnings: 87 unique messages, 87 total

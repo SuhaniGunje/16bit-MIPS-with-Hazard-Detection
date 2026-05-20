@@ -1,0 +1,177 @@
+[*]
+[*] GTKWave save file for NanoMIPS Core Pipeline
+[*] Load with: gtkwave build/tb_nanomips_core.vcd nanomips_core.gtkw
+[*]
+[dumpfile] "build/tb_nanomips_core.vcd"
+[dumpfile_mtime] "0"
+[dumpfile_size] "0"
+[savefile] "nanomips_core.gtkw"
+[timestart] 0
+[size] 1400 800
+[pos] 0 0
+*-19.532434 45000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[treeopen] tb_nanomips_core.
+[treeopen] tb_nanomips_core.dut.
+[treeopen] tb_nanomips_core.dut.u_stage_if.
+[treeopen] tb_nanomips_core.dut.u_stage_id.
+[treeopen] tb_nanomips_core.dut.u_stage_ex.
+[sst_width] 250
+[signals_width] 280
+[sst_expanded] 1
+[sst_vpaned_height] 400
+@28
+tb_nanomips_core.dut.clk
+@22
+tb_nanomips_core.dut.rst_n
+@22
+tb_nanomips_core.cycle_count
+@200
+-
+@200
+-===  IF Stage  ===
+@28
+tb_nanomips_core.dut.u_stage_if.u_pc_reg.pc[15:0]
+@28
+tb_nanomips_core.dut.u_stage_if.imem_addr[10:0]
+@28
+tb_nanomips_core.dut.u_stage_if.if_instr[15:0]
+@28
+tb_nanomips_core.dut.u_stage_if.if_pc_plus_2[15:0]
+@22
+tb_nanomips_core.dut.u_stage_if.imem_en
+@200
+-
+@200
+-===  IF/ID Register  ===
+@28
+tb_nanomips_core.dut.u_if_id_reg.id_instr[15:0]
+@28
+tb_nanomips_core.dut.u_if_id_reg.id_pc_plus_2[15:0]
+@22
+tb_nanomips_core.dut.u_if_id_reg.stall
+@22
+tb_nanomips_core.dut.u_if_id_reg.flush
+@200
+-
+@200
+-===  ID Stage  ===
+@28
+tb_nanomips_core.dut.u_stage_id.id_rs_addr[2:0]
+@28
+tb_nanomips_core.dut.u_stage_id.id_rt_addr[2:0]
+@28
+tb_nanomips_core.dut.u_stage_id.id_rd_addr[2:0]
+@28
+tb_nanomips_core.dut.u_stage_id.id_rs_val[15:0]
+@28
+tb_nanomips_core.dut.u_stage_id.id_rt_val[15:0]
+@28
+tb_nanomips_core.dut.u_stage_id.id_imm_ext[15:0]
+@22
+tb_nanomips_core.dut.u_stage_id.id_reg_write
+@22
+tb_nanomips_core.dut.u_stage_id.id_mem_read
+@22
+tb_nanomips_core.dut.u_stage_id.id_branch
+@22
+tb_nanomips_core.dut.u_stage_id.id_jump
+@200
+-
+@200
+-===  ID/EX Register  ===
+@28
+tb_nanomips_core.dut.u_id_ex_reg.ex_rs_addr[2:0]
+@28
+tb_nanomips_core.dut.u_id_ex_reg.ex_rd_addr[2:0]
+@28
+tb_nanomips_core.dut.u_id_ex_reg.ex_rs_val[15:0]
+@28
+tb_nanomips_core.dut.u_id_ex_reg.ex_rt_val[15:0]
+@28
+tb_nanomips_core.dut.u_id_ex_reg.ex_imm_ext[15:0]
+@22
+tb_nanomips_core.dut.u_id_ex_reg.ex_alu_src
+@22
+tb_nanomips_core.dut.u_id_ex_reg.ex_reg_write
+@22
+tb_nanomips_core.dut.u_id_ex_reg.ex_mem_read
+@200
+-
+@200
+-===  EX Stage  ===
+@28
+tb_nanomips_core.dut.u_stage_ex.alu_result[15:0]
+@28
+tb_nanomips_core.dut.u_stage_ex.store_data[15:0]
+@22
+tb_nanomips_core.dut.u_stage_ex.branch_taken
+@28
+tb_nanomips_core.dut.u_stage_ex.branch_target[15:0]
+@28
+tb_nanomips_core.dut.u_stage_ex.fwd_a_sel[1:0]
+@28
+tb_nanomips_core.dut.u_stage_ex.fwd_b_sel[1:0]
+@200
+-
+@200
+-===  EX/MEM Register  ===
+@28
+tb_nanomips_core.dut.u_ex_mem_reg.mem_alu_result[15:0]
+@28
+tb_nanomips_core.dut.u_ex_mem_reg.mem_rd_addr[2:0]
+@22
+tb_nanomips_core.dut.u_ex_mem_reg.mem_reg_write
+@22
+tb_nanomips_core.dut.u_ex_mem_reg.mem_mem_read
+@22
+tb_nanomips_core.dut.u_ex_mem_reg.mem_mem_write
+@200
+-
+@200
+-===  MEM Stage  ===
+@28
+tb_nanomips_core.dut.u_stage_mem.dmem_addr[15:0]
+@28
+tb_nanomips_core.dut.u_stage_mem.dmem_wdata[15:0]
+@28
+tb_nanomips_core.dut.u_stage_mem.dmem_rdata[15:0]
+@22
+tb_nanomips_core.dut.u_stage_mem.dmem_en
+@22
+tb_nanomips_core.dut.u_stage_mem.dmem_we
+@200
+-
+@200
+-===  MEM/WB Register  ===
+@28
+tb_nanomips_core.dut.u_mem_wb_reg.wb_rd_addr[2:0]
+@28
+tb_nanomips_core.dut.u_mem_wb_reg.wb_alu_result[15:0]
+@28
+tb_nanomips_core.dut.u_mem_wb_reg.wb_mem_data[15:0]
+@22
+tb_nanomips_core.dut.u_mem_wb_reg.wb_reg_write
+@22
+tb_nanomips_core.dut.u_mem_wb_reg.wb_mem_to_reg
+@200
+-
+@200
+-===  WB Stage  ===
+@28
+tb_nanomips_core.dut.u_stage_wb.wb_data[15:0]
+@200
+-
+@200
+-===  Hazard Unit  ===
+@22
+tb_nanomips_core.dut.u_hazard.stall
+@22
+tb_nanomips_core.dut.u_hazard.flush_if_id
+@22
+tb_nanomips_core.dut.u_hazard.flush_id_ex
+@28
+tb_nanomips_core.dut.u_hazard.fwd_a_sel[1:0]
+@28
+tb_nanomips_core.dut.u_hazard.fwd_b_sel[1:0]
+[pattern_trace] 1
+[pattern_trace] 0

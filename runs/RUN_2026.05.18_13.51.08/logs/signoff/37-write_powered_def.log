@@ -1,0 +1,21 @@
+OpenROAD 41a51eaf4ca2171c92ff38afb91eb37bbd3f36da 
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ODB-0222] Reading LEF file: /openlane/designs/mips_processor/runs/RUN_2026.05.18_13.51.08/tmp/merged.nom.lef
+[INFO ODB-0223]     Created 14 technology layers
+[INFO ODB-0224]     Created 25 technology vias
+[INFO ODB-0225]     Created 441 library cells
+[INFO ODB-0226] Finished LEF file:  /openlane/designs/mips_processor/runs/RUN_2026.05.18_13.51.08/tmp/merged.nom.lef
+[INFO ODB-0127] Reading DEF file: /openlane/designs/mips_processor/runs/RUN_2026.05.18_13.51.08/results/routing/mips_processor.def
+[INFO ODB-0128] Design: mips_processor
+[INFO ODB-0130]     Created 122 pins.
+[INFO ODB-0131]     Created 6209 components and 30314 component-terminals.
+[INFO ODB-0132]     Created 2 special nets and 23408 connections.
+[INFO ODB-0133]     Created 2061 nets and 6898 connections.
+[INFO ODB-0134] Finished DEF file: /openlane/designs/mips_processor/runs/RUN_2026.05.18_13.51.08/results/routing/mips_processor.def
+Top-level design name: mips_processor
+Found default power net 'VPWR'
+Found default ground net 'VGND'
+Found 1 power ports.
+Found 1 ground ports.
+Modified power connections of 6209/6209 cells.

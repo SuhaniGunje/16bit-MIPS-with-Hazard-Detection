@@ -1,0 +1,19 @@
+Design Name: mips_processor
+Run Directory: /openlane/designs/mips_processor/runs/RUN_2026.05.18_13.51.08
+----------------------------------------
+
+Magic DRC Summary:
+Source: /openlane/designs/mips_processor/runs/RUN_2026.05.18_13.51.08/reports/signoff/drc.rpt
+Total Magic DRC violations is 0
+----------------------------------------
+
+LVS Summary:
+Source: /openlane/designs/mips_processor/runs/RUN_2026.05.18_13.51.08/logs/signoff/39-mips_processor.lef.lvs.log
+Number of nets: 2071                       |Number of nets: 2071                       
+Design is LVS clean.
+----------------------------------------
+
+Antenna Summary:
+Source: /openlane/designs/mips_processor/runs/RUN_2026.05.18_13.51.08/logs/signoff/41-arc.log
+Pin violations: 4
+Net violations: 4

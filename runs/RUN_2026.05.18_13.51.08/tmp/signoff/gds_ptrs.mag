@@ -1,0 +1,6 @@
+<< properties >>
+string FIXED_BBOX 0 0 47004 49148
+string GDS_END 5824954
+string GDS_FILE /openlane/designs/mips_processor/runs/RUN_2026.05.18_13.51.08/results/signoff/mips_processor.magic.gds
+string GDS_START 788470
+<< end >>

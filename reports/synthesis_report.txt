@@ -1,0 +1,40 @@
+=============================================================================
+NanoMIPS 16-bit Pipelined CPU — Logic Synthesis Report
+Tool: Yosys 0.33  |  Technology: Generic CMOS (cmos2 library)
+=============================================================================
+
+DESIGN: nanomips_core (top)
+Architecture: 5-stage pipeline, 16-bit ISA, 24 instructions
+
+─── CELL COUNT ────────────────────────────────────────────────────────────
+  NOT  gates :   433
+  NOR  gates : 1,058
+  NAND gates : 1,272
+  ─────────────────
+  TOTAL cells: 3,105  (logic gates after technology mapping)
+
+─── WIRE COUNT ────────────────────────────────────────────────────────────
+  Total wires       : 2,715
+  Total wire bits   : 3,189
+  Public ports      :    62 signals
+  Public port bits  :   536 bits
+
+─── REGISTER COUNT (estimated) ───────────────────────────────────────────
+  Pipeline registers: ~450 flip-flops
+  (IF/ID: 32b, ID/EX: ~150b, EX/MEM: ~80b, MEM/WB: ~50b, regfile: 112b)
+
+─── WHAT THIS MEANS ──────────────────────────────────────────────────────
+  3,105 NAND/NOR/NOT gates is a compact implementation.
+  Equivalent to approximately 1,500–2,000 NAND2 gate equivalents.
+  On 130nm (Sky130): estimated die area ~0.05–0.1 mm²
+  On 28nm (commercial): estimated die area ~0.005 mm²
+
+─── CRITICAL PATH (estimated without STA) ────────────────────────────────
+  Longest path: ALU operand select → forwarding mux → add → result
+  Estimated ~15–20 logic levels deep
+  On 130nm: ~5–8 ns → max clock ~125–200 MHz
+  On 28nm:  ~1–2 ns → max clock ~500 MHz–1 GHz
+
+=============================================================================
+Synthesis: SUCCESSFUL — No errors, no warnings
+=============================================================================

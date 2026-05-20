@@ -1,0 +1,1975 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.30+48 (git sha1 14d50a176d5, gcc 8.3.1 -fPIC -Os)
+
+[TCL: yosys -import] Command name collision: found pre-existing command `cd' -> skip.
+[TCL: yosys -import] Command name collision: found pre-existing command `eval' -> skip.
+[TCL: yosys -import] Command name collision: found pre-existing command `exec' -> skip.
+[TCL: yosys -import] Command name collision: found pre-existing command `read' -> skip.
+[TCL: yosys -import] Command name collision: found pre-existing command `trace' -> skip.
+
+1. Executing Verilog-2005 frontend: /openlane/designs/mips_processor/rtl/core/stage_mem.v
+Parsing SystemVerilog input from `/openlane/designs/mips_processor/rtl/core/stage_mem.v' to AST representation.
+Generating RTLIL representation for module `\stage_mem'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: /openlane/designs/mips_processor/rtl/core/mips_processor.v
+Parsing SystemVerilog input from `/openlane/designs/mips_processor/rtl/core/mips_processor.v' to AST representation.
+Generating RTLIL representation for module `\mips_processor'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: /openlane/designs/mips_processor/rtl/core/stage_ex.v
+Parsing SystemVerilog input from `/openlane/designs/mips_processor/rtl/core/stage_ex.v' to AST representation.
+Generating RTLIL representation for module `\stage_ex'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: /openlane/designs/mips_processor/rtl/core/pc_reg.v
+Parsing SystemVerilog input from `/openlane/designs/mips_processor/rtl/core/pc_reg.v' to AST representation.
+Generating RTLIL representation for module `\pc_reg'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: /openlane/designs/mips_processor/rtl/core/stage_wb.v
+Parsing SystemVerilog input from `/openlane/designs/mips_processor/rtl/core/stage_wb.v' to AST representation.
+Generating RTLIL representation for module `\stage_wb'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: /openlane/designs/mips_processor/rtl/core/ex_mem_reg.v
+Parsing SystemVerilog input from `/openlane/designs/mips_processor/rtl/core/ex_mem_reg.v' to AST representation.
+Generating RTLIL representation for module `\ex_mem_reg'.
+Successfully finished Verilog frontend.
+
+7. Executing Verilog-2005 frontend: /openlane/designs/mips_processor/rtl/core/if_id_reg.v
+Parsing SystemVerilog input from `/openlane/designs/mips_processor/rtl/core/if_id_reg.v' to AST representation.
+Generating RTLIL representation for module `\if_id_reg'.
+Successfully finished Verilog frontend.
+
+8. Executing Verilog-2005 frontend: /openlane/designs/mips_processor/rtl/core/alu.v
+Parsing SystemVerilog input from `/openlane/designs/mips_processor/rtl/core/alu.v' to AST representation.
+Generating RTLIL representation for module `\alu'.
+Successfully finished Verilog frontend.
+
+9. Executing Verilog-2005 frontend: /openlane/designs/mips_processor/rtl/core/regfile.v
+Parsing SystemVerilog input from `/openlane/designs/mips_processor/rtl/core/regfile.v' to AST representation.
+Generating RTLIL representation for module `\regfile'.
+Warning: Replacing memory \regs with list of registers. See /openlane/designs/mips_processor/rtl/core/regfile.v:17
+Successfully finished Verilog frontend.
+
+10. Executing Verilog-2005 frontend: /openlane/designs/mips_processor/rtl/core/dmem.v
+Parsing SystemVerilog input from `/openlane/designs/mips_processor/rtl/core/dmem.v' to AST representation.
+Generating RTLIL representation for module `\dmem'.
+Successfully finished Verilog frontend.
+
+11. Executing Verilog-2005 frontend: /openlane/designs/mips_processor/rtl/core/stage_id.v
+Parsing SystemVerilog input from `/openlane/designs/mips_processor/rtl/core/stage_id.v' to AST representation.
+Generating RTLIL representation for module `\stage_id'.
+Successfully finished Verilog frontend.
+
+12. Executing Verilog-2005 frontend: /openlane/designs/mips_processor/rtl/core/mem_wb_reg.v
+Parsing SystemVerilog input from `/openlane/designs/mips_processor/rtl/core/mem_wb_reg.v' to AST representation.
+Generating RTLIL representation for module `\mem_wb_reg'.
+Successfully finished Verilog frontend.
+
+13. Executing Verilog-2005 frontend: /openlane/designs/mips_processor/rtl/core/id_ex_reg.v
+Parsing SystemVerilog input from `/openlane/designs/mips_processor/rtl/core/id_ex_reg.v' to AST representation.
+Generating RTLIL representation for module `\id_ex_reg'.
+Successfully finished Verilog frontend.
+
+14. Executing Verilog-2005 frontend: /openlane/designs/mips_processor/rtl/core/imem.v
+Parsing SystemVerilog input from `/openlane/designs/mips_processor/rtl/core/imem.v' to AST representation.
+Generating RTLIL representation for module `\imem'.
+Successfully finished Verilog frontend.
+
+15. Executing Verilog-2005 frontend: /openlane/designs/mips_processor/rtl/core/stage_if.v
+Parsing SystemVerilog input from `/openlane/designs/mips_processor/rtl/core/stage_if.v' to AST representation.
+Generating RTLIL representation for module `\stage_if'.
+Successfully finished Verilog frontend.
+
+16. Executing Verilog-2005 frontend: /openlane/designs/mips_processor/rtl/core/control.v
+Parsing SystemVerilog input from `/openlane/designs/mips_processor/rtl/core/control.v' to AST representation.
+Generating RTLIL representation for module `\control'.
+Successfully finished Verilog frontend.
+
+17. Executing Verilog-2005 frontend: /openlane/designs/mips_processor/rtl/core/hazard.v
+Parsing SystemVerilog input from `/openlane/designs/mips_processor/rtl/core/hazard.v' to AST representation.
+Generating RTLIL representation for module `\hazard'.
+Successfully finished Verilog frontend.
+
+18. Generating Graphviz representation of design.
+Writing dot description to `/openlane/designs/mips_processor/runs/RUN_2026.05.18_13.51.08/tmp/synthesis/hierarchy.dot'.
+Dumping module mips_processor to page 1.
+
+19. Executing HIERARCHY pass (managing design hierarchy).
+
+19.1. Analyzing design hierarchy..
+Top module:  \mips_processor
+Used module:     \stage_wb
+Used module:     \mem_wb_reg
+Used module:     \stage_mem
+Used module:     \ex_mem_reg
+Used module:     \stage_ex
+Used module:         \alu
+Used module:     \id_ex_reg
+Used module:     \stage_id
+Used module:         \control
+Used module:         \regfile
+Used module:     \if_id_reg
+Used module:     \stage_if
+Used module:         \pc_reg
+Used module:     \hazard
+
+19.2. Analyzing design hierarchy..
+Top module:  \mips_processor
+Used module:     \stage_wb
+Used module:     \mem_wb_reg
+Used module:     \stage_mem
+Used module:     \ex_mem_reg
+Used module:     \stage_ex
+Used module:         \alu
+Used module:     \id_ex_reg
+Used module:     \stage_id
+Used module:         \control
+Used module:         \regfile
+Used module:     \if_id_reg
+Used module:     \stage_if
+Used module:         \pc_reg
+Used module:     \hazard
+Removing unused module `\imem'.
+Removing unused module `\dmem'.
+Removed 2 unused modules.
+
+20. Executing TRIBUF pass.
+
+21. Executing HIERARCHY pass (managing design hierarchy).
+
+21.1. Analyzing design hierarchy..
+Top module:  \mips_processor
+Used module:     \stage_wb
+Used module:     \mem_wb_reg
+Used module:     \stage_mem
+Used module:     \ex_mem_reg
+Used module:     \stage_ex
+Used module:         \alu
+Used module:     \id_ex_reg
+Used module:     \stage_id
+Used module:         \control
+Used module:         \regfile
+Used module:     \if_id_reg
+Used module:     \stage_if
+Used module:         \pc_reg
+Used module:     \hazard
+
+21.2. Analyzing design hierarchy..
+Top module:  \mips_processor
+Used module:     \stage_wb
+Used module:     \mem_wb_reg
+Used module:     \stage_mem
+Used module:     \ex_mem_reg
+Used module:     \stage_ex
+Used module:         \alu
+Used module:     \id_ex_reg
+Used module:     \stage_id
+Used module:         \control
+Used module:         \regfile
+Used module:     \if_id_reg
+Used module:     \stage_if
+Used module:         \pc_reg
+Used module:     \hazard
+Removed 0 unused modules.
+
+22. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+23. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$/openlane/designs/mips_processor/rtl/core/stage_if.v:28$15524 in module stage_if.
+Marked 4 switch rules as full_case in process $proc$/openlane/designs/mips_processor/rtl/core/hazard.v:132$15585 in module hazard.
+Marked 2 switch rules as full_case in process $proc$/openlane/designs/mips_processor/rtl/core/id_ex_reg.v:70$12428 in module id_ex_reg.
+Marked 1 switch rules as full_case in process $proc$/openlane/designs/mips_processor/rtl/core/mem_wb_reg.v:11$12426 in module mem_wb_reg.
+Removed 2 dead cases from process $proc$/openlane/designs/mips_processor/rtl/core/control.v:38$15526 in module control.
+Marked 3 switch rules as full_case in process $proc$/openlane/designs/mips_processor/rtl/core/control.v:38$15526 in module control.
+Removed 1 dead cases from process $proc$/openlane/designs/mips_processor/rtl/core/regfile.v:0$83 in module regfile.
+Marked 1 switch rules as full_case in process $proc$/openlane/designs/mips_processor/rtl/core/regfile.v:0$83 in module regfile.
+Removed 1 dead cases from process $proc$/openlane/designs/mips_processor/rtl/core/regfile.v:0$80 in module regfile.
+Marked 1 switch rules as full_case in process $proc$/openlane/designs/mips_processor/rtl/core/regfile.v:0$80 in module regfile.
+Marked 3 switch rules as full_case in process $proc$/openlane/designs/mips_processor/rtl/core/regfile.v:15$60 in module regfile.
+Marked 1 switch rules as full_case in process $proc$/openlane/designs/mips_processor/rtl/core/alu.v:10$46 in module alu.
+Marked 2 switch rules as full_case in process $proc$/openlane/designs/mips_processor/rtl/core/if_id_reg.v:12$42 in module if_id_reg.
+Marked 2 switch rules as full_case in process $proc$/openlane/designs/mips_processor/rtl/core/ex_mem_reg.v:30$40 in module ex_mem_reg.
+Marked 1 switch rules as full_case in process $proc$/openlane/designs/mips_processor/rtl/core/pc_reg.v:33$36 in module pc_reg.
+Removed 1 dead cases from process $proc$/openlane/designs/mips_processor/rtl/core/pc_reg.v:19$33 in module pc_reg.
+Marked 2 switch rules as full_case in process $proc$/openlane/designs/mips_processor/rtl/core/pc_reg.v:19$33 in module pc_reg.
+Marked 1 switch rules as full_case in process $proc$/openlane/designs/mips_processor/rtl/core/stage_ex.v:59$24 in module stage_ex.
+Marked 1 switch rules as full_case in process $proc$/openlane/designs/mips_processor/rtl/core/stage_ex.v:48$23 in module stage_ex.
+Marked 1 switch rules as full_case in process $proc$/openlane/designs/mips_processor/rtl/core/stage_mem.v:80$10 in module stage_mem.
+Removed a total of 5 dead cases.
+
+24. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 34 redundant assignments.
+Promoted 25 assignments to connections.
+
+25. Executing PROC_INIT pass (extract init attributes).
+
+26. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\stage_if.$proc$/openlane/designs/mips_processor/rtl/core/stage_if.v:28$15524'.
+Found async reset \rst_n in `\id_ex_reg.$proc$/openlane/designs/mips_processor/rtl/core/id_ex_reg.v:70$12428'.
+Found async reset \rst_n in `\mem_wb_reg.$proc$/openlane/designs/mips_processor/rtl/core/mem_wb_reg.v:11$12426'.
+Found async reset \rst_n in `\regfile.$proc$/openlane/designs/mips_processor/rtl/core/regfile.v:15$60'.
+Found async reset \rst_n in `\if_id_reg.$proc$/openlane/designs/mips_processor/rtl/core/if_id_reg.v:12$42'.
+Found async reset \rst_n in `\ex_mem_reg.$proc$/openlane/designs/mips_processor/rtl/core/ex_mem_reg.v:30$40'.
+Found async reset \rst_n in `\pc_reg.$proc$/openlane/designs/mips_processor/rtl/core/pc_reg.v:33$36'.
+
+27. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 1 switch.
+<suppressed ~21 debug messages>
+
+28. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\stage_if.$proc$/openlane/designs/mips_processor/rtl/core/stage_if.v:28$15524'.
+     1/1: $0\pc_plus_2_delayed[15:0]
+Creating decoders for process `\hazard.$proc$/openlane/designs/mips_processor/rtl/core/hazard.v:132$15585'.
+     1/4: $2\fwd_b_sel[1:0]
+     2/4: $1\fwd_b_sel[1:0]
+     3/4: $2\fwd_a_sel[1:0]
+     4/4: $1\fwd_a_sel[1:0]
+Creating decoders for process `\id_ex_reg.$proc$/openlane/designs/mips_processor/rtl/core/id_ex_reg.v:70$12428'.
+     1/19: $0\ex_link[0:0]
+     2/19: $0\ex_branch_ne[0:0]
+     3/19: $0\ex_branch[0:0]
+     4/19: $0\ex_mem_to_reg[0:0]
+     5/19: $0\ex_reg_write[0:0]
+     6/19: $0\ex_mem_unsigned[0:0]
+     7/19: $0\ex_mem_byte[0:0]
+     8/19: $0\ex_mem_write[0:0]
+     9/19: $0\ex_mem_read[0:0]
+    10/19: $0\ex_alu_src[0:0]
+    11/19: $0\ex_alu_op[3:0]
+    12/19: $0\ex_branch_offset[15:0]
+    13/19: $0\ex_pc_plus_2[15:0]
+    14/19: $0\ex_imm_ext[15:0]
+    15/19: $0\ex_rt_val[15:0]
+    16/19: $0\ex_rs_val[15:0]
+    17/19: $0\ex_rd_addr[2:0]
+    18/19: $0\ex_rt_addr[2:0]
+    19/19: $0\ex_rs_addr[2:0]
+Creating decoders for process `\mem_wb_reg.$proc$/openlane/designs/mips_processor/rtl/core/mem_wb_reg.v:11$12426'.
+     1/5: $0\wb_mem_to_reg[0:0]
+     2/5: $0\wb_reg_write[0:0]
+     3/5: $0\wb_mem_data[15:0]
+     4/5: $0\wb_alu_result[15:0]
+     5/5: $0\wb_rd_addr[2:0]
+Creating decoders for process `\control.$proc$/openlane/designs/mips_processor/rtl/core/control.v:38$15526'.
+     1/16: $3\reg_write[0:0]
+     2/16: $2\link[0:0]
+     3/16: { $2\alu_op[3:0] $2\jump_reg[0:0] $2\reg_write[0:0] }
+     4/16: $1\jump_reg[0:0]
+     5/16: $1\reg_write[0:0]
+     6/16: $1\alu_op[3:0]
+     7/16: $1\jump[0:0]
+     8/16: $1\mem_to_reg[0:0]
+     9/16: $1\link[0:0]
+    10/16: $1\branch_ne[0:0]
+    11/16: $1\branch[0:0]
+    12/16: $1\alu_src[0:0]
+    13/16: $1\mem_unsigned[0:0]
+    14/16: $1\mem_byte[0:0]
+    15/16: $1\mem_write[0:0]
+    16/16: $1\mem_read[0:0]
+Creating decoders for process `\regfile.$proc$/openlane/designs/mips_processor/rtl/core/regfile.v:0$83'.
+     1/1: $1$mem2reg_rd$\regs$/openlane/designs/mips_processor/rtl/core/regfile.v:27$59_DATA[15:0]$85
+Creating decoders for process `\regfile.$proc$/openlane/designs/mips_processor/rtl/core/regfile.v:0$80'.
+     1/1: $1$mem2reg_rd$\regs$/openlane/designs/mips_processor/rtl/core/regfile.v:24$58_DATA[15:0]$82
+Creating decoders for process `\regfile.$proc$/openlane/designs/mips_processor/rtl/core/regfile.v:15$60'.
+     1/13: $2$mem2reg_wr$\regs$/openlane/designs/mips_processor/rtl/core/regfile.v:19$57_ADDR[2:0]$68
+     2/13: $2$mem2reg_wr$\regs$/openlane/designs/mips_processor/rtl/core/regfile.v:19$57_DATA[15:0]$69
+     3/13: $1$mem2reg_wr$\regs$/openlane/designs/mips_processor/rtl/core/regfile.v:19$57_DATA[15:0]$65
+     4/13: $1$mem2reg_wr$\regs$/openlane/designs/mips_processor/rtl/core/regfile.v:19$57_ADDR[2:0]$64
+     5/13: $1\i[31:0]
+     6/13: $0\regs[7][15:0]
+     7/13: $0\regs[6][15:0]
+     8/13: $0\regs[5][15:0]
+     9/13: $0\regs[4][15:0]
+    10/13: $0\regs[3][15:0]
+    11/13: $0\regs[2][15:0]
+    12/13: $0\regs[1][15:0]
+    13/13: $0\regs[0][15:0]
+Creating decoders for process `\alu.$proc$/openlane/designs/mips_processor/rtl/core/alu.v:10$46'.
+     1/1: $1\result[15:0]
+Creating decoders for process `\if_id_reg.$proc$/openlane/designs/mips_processor/rtl/core/if_id_reg.v:12$42'.
+     1/2: $0\id_pc_plus_2[15:0]
+     2/2: $0\id_instr[15:0]
+Creating decoders for process `\ex_mem_reg.$proc$/openlane/designs/mips_processor/rtl/core/ex_mem_reg.v:30$40'.
+     1/9: $0\mem_mem_to_reg[0:0]
+     2/9: $0\mem_reg_write[0:0]
+     3/9: $0\mem_mem_unsigned[0:0]
+     4/9: $0\mem_mem_byte[0:0]
+     5/9: $0\mem_mem_write[0:0]
+     6/9: $0\mem_mem_read[0:0]
+     7/9: $0\mem_store_data[15:0]
+     8/9: $0\mem_alu_result[15:0]
+     9/9: $0\mem_rd_addr[2:0]
+Creating decoders for process `\pc_reg.$proc$/openlane/designs/mips_processor/rtl/core/pc_reg.v:33$36'.
+     1/1: $0\pc[15:0]
+Creating decoders for process `\pc_reg.$proc$/openlane/designs/mips_processor/rtl/core/pc_reg.v:19$33'.
+     1/2: $2\pc_next[15:0]
+     2/2: $1\pc_next[15:0]
+Creating decoders for process `\stage_ex.$proc$/openlane/designs/mips_processor/rtl/core/stage_ex.v:59$24'.
+     1/1: $1\rt_fwd[15:0]
+Creating decoders for process `\stage_ex.$proc$/openlane/designs/mips_processor/rtl/core/stage_ex.v:48$23'.
+     1/1: $1\rs_fwd[15:0]
+Creating decoders for process `\stage_mem.$proc$/openlane/designs/mips_processor/rtl/core/stage_mem.v:80$10'.
+     1/1: $1\byte_en_reg[1:0]
+
+29. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\hazard.\fwd_a_sel' from process `\hazard.$proc$/openlane/designs/mips_processor/rtl/core/hazard.v:132$15585'.
+No latch inferred for signal `\hazard.\fwd_b_sel' from process `\hazard.$proc$/openlane/designs/mips_processor/rtl/core/hazard.v:132$15585'.
+No latch inferred for signal `\control.\mem_read' from process `\control.$proc$/openlane/designs/mips_processor/rtl/core/control.v:38$15526'.
+No latch inferred for signal `\control.\mem_write' from process `\control.$proc$/openlane/designs/mips_processor/rtl/core/control.v:38$15526'.
+No latch inferred for signal `\control.\mem_byte' from process `\control.$proc$/openlane/designs/mips_processor/rtl/core/control.v:38$15526'.
+No latch inferred for signal `\control.\mem_unsigned' from process `\control.$proc$/openlane/designs/mips_processor/rtl/core/control.v:38$15526'.
+No latch inferred for signal `\control.\alu_op' from process `\control.$proc$/openlane/designs/mips_processor/rtl/core/control.v:38$15526'.
+No latch inferred for signal `\control.\alu_src' from process `\control.$proc$/openlane/designs/mips_processor/rtl/core/control.v:38$15526'.
+No latch inferred for signal `\control.\branch' from process `\control.$proc$/openlane/designs/mips_processor/rtl/core/control.v:38$15526'.
+No latch inferred for signal `\control.\branch_ne' from process `\control.$proc$/openlane/designs/mips_processor/rtl/core/control.v:38$15526'.
+No latch inferred for signal `\control.\link' from process `\control.$proc$/openlane/designs/mips_processor/rtl/core/control.v:38$15526'.
+No latch inferred for signal `\control.\mem_to_reg' from process `\control.$proc$/openlane/designs/mips_processor/rtl/core/control.v:38$15526'.
+No latch inferred for signal `\control.\reg_write' from process `\control.$proc$/openlane/designs/mips_processor/rtl/core/control.v:38$15526'.
+No latch inferred for signal `\control.\jump' from process `\control.$proc$/openlane/designs/mips_processor/rtl/core/control.v:38$15526'.
+No latch inferred for signal `\control.\jump_reg' from process `\control.$proc$/openlane/designs/mips_processor/rtl/core/control.v:38$15526'.
+No latch inferred for signal `\regfile.$mem2reg_rd$\regs$/openlane/designs/mips_processor/rtl/core/regfile.v:27$59_DATA' from process `\regfile.$proc$/openlane/designs/mips_processor/rtl/core/regfile.v:0$83'.
+No latch inferred for signal `\regfile.$mem2reg_rd$\regs$/openlane/designs/mips_processor/rtl/core/regfile.v:24$58_DATA' from process `\regfile.$proc$/openlane/designs/mips_processor/rtl/core/regfile.v:0$80'.
+No latch inferred for signal `\alu.\result' from process `\alu.$proc$/openlane/designs/mips_processor/rtl/core/alu.v:10$46'.
+No latch inferred for signal `\pc_reg.\pc_next' from process `\pc_reg.$proc$/openlane/designs/mips_processor/rtl/core/pc_reg.v:19$33'.
+No latch inferred for signal `\stage_ex.\rt_fwd' from process `\stage_ex.$proc$/openlane/designs/mips_processor/rtl/core/stage_ex.v:59$24'.
+No latch inferred for signal `\stage_ex.\rs_fwd' from process `\stage_ex.$proc$/openlane/designs/mips_processor/rtl/core/stage_ex.v:48$23'.
+No latch inferred for signal `\stage_mem.\byte_en_reg' from process `\stage_mem.$proc$/openlane/designs/mips_processor/rtl/core/stage_mem.v:80$10'.
+
+30. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\stage_if.\pc_plus_2_delayed' using process `\stage_if.$proc$/openlane/designs/mips_processor/rtl/core/stage_if.v:28$15524'.
+  created $adff cell `$procdff$16106' with positive edge clock and negative level reset.
+Creating register for signal `\id_ex_reg.\ex_rs_addr' using process `\id_ex_reg.$proc$/openlane/designs/mips_processor/rtl/core/id_ex_reg.v:70$12428'.
+  created $adff cell `$procdff$16107' with positive edge clock and negative level reset.
+Creating register for signal `\id_ex_reg.\ex_rt_addr' using process `\id_ex_reg.$proc$/openlane/designs/mips_processor/rtl/core/id_ex_reg.v:70$12428'.
+  created $adff cell `$procdff$16108' with positive edge clock and negative level reset.
+Creating register for signal `\id_ex_reg.\ex_rd_addr' using process `\id_ex_reg.$proc$/openlane/designs/mips_processor/rtl/core/id_ex_reg.v:70$12428'.
+  created $adff cell `$procdff$16109' with positive edge clock and negative level reset.
+Creating register for signal `\id_ex_reg.\ex_rs_val' using process `\id_ex_reg.$proc$/openlane/designs/mips_processor/rtl/core/id_ex_reg.v:70$12428'.
+  created $adff cell `$procdff$16110' with positive edge clock and negative level reset.
+Creating register for signal `\id_ex_reg.\ex_rt_val' using process `\id_ex_reg.$proc$/openlane/designs/mips_processor/rtl/core/id_ex_reg.v:70$12428'.
+  created $adff cell `$procdff$16111' with positive edge clock and negative level reset.
+Creating register for signal `\id_ex_reg.\ex_imm_ext' using process `\id_ex_reg.$proc$/openlane/designs/mips_processor/rtl/core/id_ex_reg.v:70$12428'.
+  created $adff cell `$procdff$16112' with positive edge clock and negative level reset.
+Creating register for signal `\id_ex_reg.\ex_pc_plus_2' using process `\id_ex_reg.$proc$/openlane/designs/mips_processor/rtl/core/id_ex_reg.v:70$12428'.
+  created $adff cell `$procdff$16113' with positive edge clock and negative level reset.
+Creating register for signal `\id_ex_reg.\ex_branch_offset' using process `\id_ex_reg.$proc$/openlane/designs/mips_processor/rtl/core/id_ex_reg.v:70$12428'.
+  created $adff cell `$procdff$16114' with positive edge clock and negative level reset.
+Creating register for signal `\id_ex_reg.\ex_alu_op' using process `\id_ex_reg.$proc$/openlane/designs/mips_processor/rtl/core/id_ex_reg.v:70$12428'.
+  created $adff cell `$procdff$16115' with positive edge clock and negative level reset.
+Creating register for signal `\id_ex_reg.\ex_alu_src' using process `\id_ex_reg.$proc$/openlane/designs/mips_processor/rtl/core/id_ex_reg.v:70$12428'.
+  created $adff cell `$procdff$16116' with positive edge clock and negative level reset.
+Creating register for signal `\id_ex_reg.\ex_mem_read' using process `\id_ex_reg.$proc$/openlane/designs/mips_processor/rtl/core/id_ex_reg.v:70$12428'.
+  created $adff cell `$procdff$16117' with positive edge clock and negative level reset.
+Creating register for signal `\id_ex_reg.\ex_mem_write' using process `\id_ex_reg.$proc$/openlane/designs/mips_processor/rtl/core/id_ex_reg.v:70$12428'.
+  created $adff cell `$procdff$16118' with positive edge clock and negative level reset.
+Creating register for signal `\id_ex_reg.\ex_mem_byte' using process `\id_ex_reg.$proc$/openlane/designs/mips_processor/rtl/core/id_ex_reg.v:70$12428'.
+  created $adff cell `$procdff$16119' with positive edge clock and negative level reset.
+Creating register for signal `\id_ex_reg.\ex_mem_unsigned' using process `\id_ex_reg.$proc$/openlane/designs/mips_processor/rtl/core/id_ex_reg.v:70$12428'.
+  created $adff cell `$procdff$16120' with positive edge clock and negative level reset.
+Creating register for signal `\id_ex_reg.\ex_reg_write' using process `\id_ex_reg.$proc$/openlane/designs/mips_processor/rtl/core/id_ex_reg.v:70$12428'.
+  created $adff cell `$procdff$16121' with positive edge clock and negative level reset.
+Creating register for signal `\id_ex_reg.\ex_mem_to_reg' using process `\id_ex_reg.$proc$/openlane/designs/mips_processor/rtl/core/id_ex_reg.v:70$12428'.
+  created $adff cell `$procdff$16122' with positive edge clock and negative level reset.
+Creating register for signal `\id_ex_reg.\ex_branch' using process `\id_ex_reg.$proc$/openlane/designs/mips_processor/rtl/core/id_ex_reg.v:70$12428'.
+  created $adff cell `$procdff$16123' with positive edge clock and negative level reset.
+Creating register for signal `\id_ex_reg.\ex_branch_ne' using process `\id_ex_reg.$proc$/openlane/designs/mips_processor/rtl/core/id_ex_reg.v:70$12428'.
+  created $adff cell `$procdff$16124' with positive edge clock and negative level reset.
+Creating register for signal `\id_ex_reg.\ex_link' using process `\id_ex_reg.$proc$/openlane/designs/mips_processor/rtl/core/id_ex_reg.v:70$12428'.
+  created $adff cell `$procdff$16125' with positive edge clock and negative level reset.
+Creating register for signal `\mem_wb_reg.\wb_rd_addr' using process `\mem_wb_reg.$proc$/openlane/designs/mips_processor/rtl/core/mem_wb_reg.v:11$12426'.
+  created $adff cell `$procdff$16126' with positive edge clock and negative level reset.
+Creating register for signal `\mem_wb_reg.\wb_alu_result' using process `\mem_wb_reg.$proc$/openlane/designs/mips_processor/rtl/core/mem_wb_reg.v:11$12426'.
+  created $adff cell `$procdff$16127' with positive edge clock and negative level reset.
+Creating register for signal `\mem_wb_reg.\wb_mem_data' using process `\mem_wb_reg.$proc$/openlane/designs/mips_processor/rtl/core/mem_wb_reg.v:11$12426'.
+  created $adff cell `$procdff$16128' with positive edge clock and negative level reset.
+Creating register for signal `\mem_wb_reg.\wb_reg_write' using process `\mem_wb_reg.$proc$/openlane/designs/mips_processor/rtl/core/mem_wb_reg.v:11$12426'.
+  created $adff cell `$procdff$16129' with positive edge clock and negative level reset.
+Creating register for signal `\mem_wb_reg.\wb_mem_to_reg' using process `\mem_wb_reg.$proc$/openlane/designs/mips_processor/rtl/core/mem_wb_reg.v:11$12426'.
+  created $adff cell `$procdff$16130' with positive edge clock and negative level reset.
+Creating register for signal `\regfile.\i' using process `\regfile.$proc$/openlane/designs/mips_processor/rtl/core/regfile.v:15$60'.
+  created $adff cell `$procdff$16131' with positive edge clock and negative level reset.
+Creating register for signal `\regfile.\regs[0]' using process `\regfile.$proc$/openlane/designs/mips_processor/rtl/core/regfile.v:15$60'.
+  created $adff cell `$procdff$16132' with positive edge clock and negative level reset.
+Creating register for signal `\regfile.\regs[1]' using process `\regfile.$proc$/openlane/designs/mips_processor/rtl/core/regfile.v:15$60'.
+  created $adff cell `$procdff$16133' with positive edge clock and negative level reset.
+Creating register for signal `\regfile.\regs[2]' using process `\regfile.$proc$/openlane/designs/mips_processor/rtl/core/regfile.v:15$60'.
+  created $adff cell `$procdff$16134' with positive edge clock and negative level reset.
+Creating register for signal `\regfile.\regs[3]' using process `\regfile.$proc$/openlane/designs/mips_processor/rtl/core/regfile.v:15$60'.
+  created $adff cell `$procdff$16135' with positive edge clock and negative level reset.
+Creating register for signal `\regfile.\regs[4]' using process `\regfile.$proc$/openlane/designs/mips_processor/rtl/core/regfile.v:15$60'.
+  created $adff cell `$procdff$16136' with positive edge clock and negative level reset.
+Creating register for signal `\regfile.\regs[5]' using process `\regfile.$proc$/openlane/designs/mips_processor/rtl/core/regfile.v:15$60'.
+  created $adff cell `$procdff$16137' with positive edge clock and negative level reset.
+Creating register for signal `\regfile.\regs[6]' using process `\regfile.$proc$/openlane/designs/mips_processor/rtl/core/regfile.v:15$60'.
+  created $adff cell `$procdff$16138' with positive edge clock and negative level reset.
+Creating register for signal `\regfile.\regs[7]' using process `\regfile.$proc$/openlane/designs/mips_processor/rtl/core/regfile.v:15$60'.
+  created $adff cell `$procdff$16139' with positive edge clock and negative level reset.
+Creating register for signal `\regfile.$mem2reg_wr$\regs$/openlane/designs/mips_processor/rtl/core/regfile.v:19$57_ADDR' using process `\regfile.$proc$/openlane/designs/mips_processor/rtl/core/regfile.v:15$60'.
+  created $adff cell `$procdff$16140' with positive edge clock and negative level reset.
+Creating register for signal `\regfile.$mem2reg_wr$\regs$/openlane/designs/mips_processor/rtl/core/regfile.v:19$57_DATA' using process `\regfile.$proc$/openlane/designs/mips_processor/rtl/core/regfile.v:15$60'.
+  created $adff cell `$procdff$16141' with positive edge clock and negative level reset.
+Creating register for signal `\if_id_reg.\id_instr' using process `\if_id_reg.$proc$/openlane/designs/mips_processor/rtl/core/if_id_reg.v:12$42'.
+  created $adff cell `$procdff$16142' with positive edge clock and negative level reset.
+Creating register for signal `\if_id_reg.\id_pc_plus_2' using process `\if_id_reg.$proc$/openlane/designs/mips_processor/rtl/core/if_id_reg.v:12$42'.
+  created $adff cell `$procdff$16143' with positive edge clock and negative level reset.
+Creating register for signal `\ex_mem_reg.\mem_rd_addr' using process `\ex_mem_reg.$proc$/openlane/designs/mips_processor/rtl/core/ex_mem_reg.v:30$40'.
+  created $adff cell `$procdff$16144' with positive edge clock and negative level reset.
+Creating register for signal `\ex_mem_reg.\mem_alu_result' using process `\ex_mem_reg.$proc$/openlane/designs/mips_processor/rtl/core/ex_mem_reg.v:30$40'.
+  created $adff cell `$procdff$16145' with positive edge clock and negative level reset.
+Creating register for signal `\ex_mem_reg.\mem_store_data' using process `\ex_mem_reg.$proc$/openlane/designs/mips_processor/rtl/core/ex_mem_reg.v:30$40'.
+  created $adff cell `$procdff$16146' with positive edge clock and negative level reset.
+Creating register for signal `\ex_mem_reg.\mem_mem_read' using process `\ex_mem_reg.$proc$/openlane/designs/mips_processor/rtl/core/ex_mem_reg.v:30$40'.
+  created $adff cell `$procdff$16147' with positive edge clock and negative level reset.
+Creating register for signal `\ex_mem_reg.\mem_mem_write' using process `\ex_mem_reg.$proc$/openlane/designs/mips_processor/rtl/core/ex_mem_reg.v:30$40'.
+  created $adff cell `$procdff$16148' with positive edge clock and negative level reset.
+Creating register for signal `\ex_mem_reg.\mem_mem_byte' using process `\ex_mem_reg.$proc$/openlane/designs/mips_processor/rtl/core/ex_mem_reg.v:30$40'.
+  created $adff cell `$procdff$16149' with positive edge clock and negative level reset.
+Creating register for signal `\ex_mem_reg.\mem_mem_unsigned' using process `\ex_mem_reg.$proc$/openlane/designs/mips_processor/rtl/core/ex_mem_reg.v:30$40'.
+  created $adff cell `$procdff$16150' with positive edge clock and negative level reset.
+Creating register for signal `\ex_mem_reg.\mem_reg_write' using process `\ex_mem_reg.$proc$/openlane/designs/mips_processor/rtl/core/ex_mem_reg.v:30$40'.
+  created $adff cell `$procdff$16151' with positive edge clock and negative level reset.
+Creating register for signal `\ex_mem_reg.\mem_mem_to_reg' using process `\ex_mem_reg.$proc$/openlane/designs/mips_processor/rtl/core/ex_mem_reg.v:30$40'.
+  created $adff cell `$procdff$16152' with positive edge clock and negative level reset.
+Creating register for signal `\pc_reg.\pc' using process `\pc_reg.$proc$/openlane/designs/mips_processor/rtl/core/pc_reg.v:33$36'.
+  created $adff cell `$procdff$16153' with positive edge clock and negative level reset.
+
+31. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+32. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `stage_if.$proc$/openlane/designs/mips_processor/rtl/core/stage_if.v:28$15524'.
+Found and cleaned up 4 empty switches in `\hazard.$proc$/openlane/designs/mips_processor/rtl/core/hazard.v:132$15585'.
+Removing empty process `hazard.$proc$/openlane/designs/mips_processor/rtl/core/hazard.v:132$15585'.
+Found and cleaned up 1 empty switch in `\id_ex_reg.$proc$/openlane/designs/mips_processor/rtl/core/id_ex_reg.v:70$12428'.
+Removing empty process `id_ex_reg.$proc$/openlane/designs/mips_processor/rtl/core/id_ex_reg.v:70$12428'.
+Removing empty process `mem_wb_reg.$proc$/openlane/designs/mips_processor/rtl/core/mem_wb_reg.v:11$12426'.
+Found and cleaned up 3 empty switches in `\control.$proc$/openlane/designs/mips_processor/rtl/core/control.v:38$15526'.
+Removing empty process `control.$proc$/openlane/designs/mips_processor/rtl/core/control.v:38$15526'.
+Found and cleaned up 1 empty switch in `\regfile.$proc$/openlane/designs/mips_processor/rtl/core/regfile.v:0$83'.
+Removing empty process `regfile.$proc$/openlane/designs/mips_processor/rtl/core/regfile.v:0$83'.
+Found and cleaned up 1 empty switch in `\regfile.$proc$/openlane/designs/mips_processor/rtl/core/regfile.v:0$80'.
+Removing empty process `regfile.$proc$/openlane/designs/mips_processor/rtl/core/regfile.v:0$80'.
+Found and cleaned up 2 empty switches in `\regfile.$proc$/openlane/designs/mips_processor/rtl/core/regfile.v:15$60'.
+Removing empty process `regfile.$proc$/openlane/designs/mips_processor/rtl/core/regfile.v:15$60'.
+Found and cleaned up 1 empty switch in `\alu.$proc$/openlane/designs/mips_processor/rtl/core/alu.v:10$46'.
+Removing empty process `alu.$proc$/openlane/designs/mips_processor/rtl/core/alu.v:10$46'.
+Found and cleaned up 2 empty switches in `\if_id_reg.$proc$/openlane/designs/mips_processor/rtl/core/if_id_reg.v:12$42'.
+Removing empty process `if_id_reg.$proc$/openlane/designs/mips_processor/rtl/core/if_id_reg.v:12$42'.
+Found and cleaned up 1 empty switch in `\ex_mem_reg.$proc$/openlane/designs/mips_processor/rtl/core/ex_mem_reg.v:30$40'.
+Removing empty process `ex_mem_reg.$proc$/openlane/designs/mips_processor/rtl/core/ex_mem_reg.v:30$40'.
+Found and cleaned up 1 empty switch in `\pc_reg.$proc$/openlane/designs/mips_processor/rtl/core/pc_reg.v:33$36'.
+Removing empty process `pc_reg.$proc$/openlane/designs/mips_processor/rtl/core/pc_reg.v:33$36'.
+Found and cleaned up 2 empty switches in `\pc_reg.$proc$/openlane/designs/mips_processor/rtl/core/pc_reg.v:19$33'.
+Removing empty process `pc_reg.$proc$/openlane/designs/mips_processor/rtl/core/pc_reg.v:19$33'.
+Found and cleaned up 1 empty switch in `\stage_ex.$proc$/openlane/designs/mips_processor/rtl/core/stage_ex.v:59$24'.
+Removing empty process `stage_ex.$proc$/openlane/designs/mips_processor/rtl/core/stage_ex.v:59$24'.
+Found and cleaned up 1 empty switch in `\stage_ex.$proc$/openlane/designs/mips_processor/rtl/core/stage_ex.v:48$23'.
+Removing empty process `stage_ex.$proc$/openlane/designs/mips_processor/rtl/core/stage_ex.v:48$23'.
+Found and cleaned up 1 empty switch in `\stage_mem.$proc$/openlane/designs/mips_processor/rtl/core/stage_mem.v:80$10'.
+Removing empty process `stage_mem.$proc$/openlane/designs/mips_processor/rtl/core/stage_mem.v:80$10'.
+Cleaned up 22 empty switches.
+
+33. Executing CHECK pass (checking for obvious problems).
+Checking module stage_if...
+Checking module hazard...
+Checking module id_ex_reg...
+Checking module mem_wb_reg...
+Checking module stage_id...
+Checking module control...
+Checking module regfile...
+Checking module alu...
+Checking module if_id_reg...
+Checking module ex_mem_reg...
+Checking module stage_wb...
+Checking module pc_reg...
+Checking module stage_ex...
+Checking module mips_processor...
+Checking module stage_mem...
+Found and reported 0 problems.
+
+34. Executing OPT_EXPR pass (perform const folding).
+Optimizing module stage_if.
+Optimizing module hazard.
+<suppressed ~20 debug messages>
+Optimizing module id_ex_reg.
+Optimizing module mem_wb_reg.
+Optimizing module stage_id.
+Optimizing module control.
+<suppressed ~14 debug messages>
+Optimizing module regfile.
+<suppressed ~6 debug messages>
+Optimizing module alu.
+<suppressed ~2 debug messages>
+Optimizing module if_id_reg.
+<suppressed ~2 debug messages>
+Optimizing module ex_mem_reg.
+Optimizing module stage_wb.
+Optimizing module pc_reg.
+<suppressed ~2 debug messages>
+Optimizing module stage_ex.
+Optimizing module mips_processor.
+Optimizing module stage_mem.
+
+35. Executing FLATTEN pass (flatten design).
+Deleting now unused module stage_if.
+Deleting now unused module hazard.
+Deleting now unused module id_ex_reg.
+Deleting now unused module mem_wb_reg.
+Deleting now unused module stage_id.
+Deleting now unused module control.
+Deleting now unused module regfile.
+Deleting now unused module alu.
+Deleting now unused module if_id_reg.
+Deleting now unused module ex_mem_reg.
+Deleting now unused module stage_wb.
+Deleting now unused module pc_reg.
+Deleting now unused module stage_ex.
+Deleting now unused module stage_mem.
+<suppressed ~14 debug messages>
+
+36. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mips_processor.
+<suppressed ~9 debug messages>
+
+37. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mips_processor..
+Removed 21 unused cells and 254 unused wires.
+<suppressed ~27 debug messages>
+
+38. Executing OPT pass (performing simple optimizations).
+
+38.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mips_processor.
+
+38.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mips_processor'.
+<suppressed ~714 debug messages>
+Removed a total of 238 cells.
+
+38.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mips_processor..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $flatten\u_hazard.$procmux$15624.
+    dead port 1/2 on $mux $flatten\u_hazard.$procmux$15633.
+    dead port 2/2 on $mux $flatten\u_stage_id.\u_control.$procmux$15698.
+    dead port 2/2 on $mux $flatten\u_stage_id.\u_control.$procmux$15703.
+    dead port 2/2 on $mux $flatten\u_stage_id.\u_control.$procmux$15721.
+    dead port 8/9 on $pmux $flatten\u_stage_id.\u_regfile.$procmux$15944.
+    dead port 8/9 on $pmux $flatten\u_stage_id.\u_regfile.$procmux$15953.
+Removed 7 multiplexer ports.
+<suppressed ~49 debug messages>
+
+38.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mips_processor.
+    New ctrl vector for $pmux cell $flatten\u_stage_id.\u_control.$procmux$15757: { $flatten\u_stage_id.\u_control.$procmux$15722_CMP $flatten\u_stage_id.$eq$/openlane/designs/mips_processor/rtl/core/stage_id.v:43$12418_Y $flatten\u_stage_id.$eq$/openlane/designs/mips_processor/rtl/core/stage_id.v:43$12419_Y $flatten\u_stage_id.$eq$/openlane/designs/mips_processor/rtl/core/stage_id.v:43$12421_Y $flatten\u_stage_id.\u_control.$procmux$15734_CMP $flatten\u_stage_id.\u_control.$procmux$15733_CMP \u_stage_id.use_lui_ext $auto$opt_reduce.cc:134:opt_pmux$16157 $auto$opt_reduce.cc:134:opt_pmux$16155 }
+    New ctrl vector for $pmux cell $flatten\u_stage_id.\u_control.$procmux$15740: { $flatten\u_stage_id.\u_control.$procmux$15722_CMP $auto$opt_reduce.cc:134:opt_pmux$16161 $auto$opt_reduce.cc:134:opt_pmux$16159 $flatten\u_stage_id.\u_control.$procmux$15699_CMP }
+    New ctrl vector for $pmux cell $flatten\u_stage_id.\u_control.$procmux$15774: { $auto$opt_reduce.cc:134:opt_pmux$16163 $flatten\u_stage_id.\u_control.$procmux$15699_CMP }
+    New ctrl vector for $pmux cell $flatten\u_stage_id.\u_control.$procmux$15791: { $auto$opt_reduce.cc:134:opt_pmux$16167 $auto$opt_reduce.cc:134:opt_pmux$16165 }
+    New ctrl vector for $pmux cell $flatten\u_stage_id.\u_control.$procmux$15808: { $auto$opt_reduce.cc:134:opt_pmux$16169 $flatten\u_stage_id.\u_control.$procmux$15699_CMP }
+    New ctrl vector for $pmux cell $flatten\u_stage_id.\u_control.$procmux$15825: { $flatten\u_stage_id.$eq$/openlane/designs/mips_processor/rtl/core/stage_id.v:28$12411_Y $auto$opt_reduce.cc:134:opt_pmux$16171 }
+    New ctrl vector for $pmux cell $flatten\u_stage_id.\u_control.$procmux$15842: { $auto$opt_reduce.cc:134:opt_pmux$16175 $auto$opt_reduce.cc:134:opt_pmux$16173 }
+    New ctrl vector for $pmux cell $flatten\u_stage_id.\u_control.$procmux$15859: { $auto$opt_reduce.cc:134:opt_pmux$16179 $auto$opt_reduce.cc:134:opt_pmux$16177 }
+    New ctrl vector for $pmux cell $flatten\u_stage_id.\u_control.$procmux$15876: { $flatten\u_stage_id.\u_control.$procmux$15728_CMP $auto$opt_reduce.cc:134:opt_pmux$16181 }
+    New ctrl vector for $pmux cell $flatten\u_stage_ex.\alu_inst.$procmux$16037: { $flatten\u_stage_ex.\alu_inst.$procmux$16047_CMP $flatten\u_stage_ex.\alu_inst.$procmux$16046_CMP $flatten\u_stage_ex.\alu_inst.$procmux$16045_CMP $flatten\u_stage_ex.\alu_inst.$procmux$16044_CMP $flatten\u_stage_ex.\alu_inst.$procmux$16043_CMP $flatten\u_stage_ex.\alu_inst.$procmux$16042_CMP $flatten\u_stage_ex.\alu_inst.$procmux$16041_CMP $flatten\u_stage_ex.\alu_inst.$procmux$16039_CMP $auto$opt_reduce.cc:134:opt_pmux$16183 }
+    New ctrl vector for $pmux cell $flatten\u_stage_id.\u_control.$procmux$15893: { $auto$opt_reduce.cc:134:opt_pmux$16187 $auto$opt_reduce.cc:134:opt_pmux$16185 }
+    New ctrl vector for $pmux cell $flatten\u_stage_id.\u_control.$procmux$15910: { $auto$opt_reduce.cc:134:opt_pmux$16191 $auto$opt_reduce.cc:134:opt_pmux$16189 }
+    New ctrl vector for $pmux cell $flatten\u_stage_id.\u_control.$procmux$15927: { $auto$opt_reduce.cc:134:opt_pmux$16195 $auto$opt_reduce.cc:134:opt_pmux$16193 }
+    New ctrl vector for $pmux cell $flatten\u_stage_id.\u_control.$procmux$15723: { $flatten\u_stage_id.\u_control.$procmux$15722_CMP $auto$opt_reduce.cc:134:opt_pmux$16197 }
+  Optimizing cells in module \mips_processor.
+Performed a total of 14 changes.
+
+38.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mips_processor'.
+<suppressed ~30 debug messages>
+Removed a total of 10 cells.
+
+38.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+38.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mips_processor..
+Removed 4 unused cells and 253 unused wires.
+<suppressed ~6 debug messages>
+
+38.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mips_processor.
+
+38.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+38.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mips_processor..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~46 debug messages>
+
+38.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mips_processor.
+Performed a total of 0 changes.
+
+38.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mips_processor'.
+Removed a total of 0 cells.
+
+38.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+38.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mips_processor..
+
+38.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mips_processor.
+
+38.16. Finished OPT passes. (There is nothing left to do.)
+
+39. Executing FSM pass (extract and optimize FSM).
+
+39.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+39.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+39.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+39.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mips_processor..
+
+39.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+39.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+39.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+39.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+40. Executing OPT pass (performing simple optimizations).
+
+40.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mips_processor.
+
+40.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mips_processor'.
+Removed a total of 0 cells.
+
+40.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mips_processor..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~46 debug messages>
+
+40.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mips_processor.
+Performed a total of 0 changes.
+
+40.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mips_processor'.
+Removed a total of 0 cells.
+
+40.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $flatten\u_stage_if.\u_pc_reg.$procdff$16153 ($adff) from module mips_processor (D = \u_stage_if.u_pc_reg.pc_next, Q = \u_stage_if.u_pc_reg.pc).
+Adding EN signal on $flatten\u_stage_id.\u_regfile.$procdff$16139 ($adff) from module mips_processor (D = \u_stage_ex.fwd_mem_wb, Q = \u_stage_id.u_regfile.regs[7]).
+Adding EN signal on $flatten\u_stage_id.\u_regfile.$procdff$16138 ($adff) from module mips_processor (D = \u_stage_ex.fwd_mem_wb, Q = \u_stage_id.u_regfile.regs[6]).
+Adding EN signal on $flatten\u_stage_id.\u_regfile.$procdff$16137 ($adff) from module mips_processor (D = \u_stage_ex.fwd_mem_wb, Q = \u_stage_id.u_regfile.regs[5]).
+Adding EN signal on $flatten\u_stage_id.\u_regfile.$procdff$16136 ($adff) from module mips_processor (D = \u_stage_ex.fwd_mem_wb, Q = \u_stage_id.u_regfile.regs[4]).
+Adding EN signal on $flatten\u_stage_id.\u_regfile.$procdff$16135 ($adff) from module mips_processor (D = \u_stage_ex.fwd_mem_wb, Q = \u_stage_id.u_regfile.regs[3]).
+Adding EN signal on $flatten\u_stage_id.\u_regfile.$procdff$16134 ($adff) from module mips_processor (D = \u_stage_ex.fwd_mem_wb, Q = \u_stage_id.u_regfile.regs[2]).
+Adding EN signal on $flatten\u_stage_id.\u_regfile.$procdff$16133 ($adff) from module mips_processor (D = \u_stage_ex.fwd_mem_wb, Q = \u_stage_id.u_regfile.regs[1]).
+Adding EN signal on $flatten\u_if_id_reg.$procdff$16143 ($adff) from module mips_processor (D = $flatten\u_if_id_reg.$0\id_pc_plus_2[15:0], Q = \u_if_id_reg.id_pc_plus_2).
+Adding EN signal on $flatten\u_if_id_reg.$procdff$16142 ($adff) from module mips_processor (D = $flatten\u_if_id_reg.$0\id_instr[15:0], Q = \u_if_id_reg.id_instr).
+
+40.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mips_processor..
+Removed 15 unused cells and 15 unused wires.
+<suppressed ~16 debug messages>
+
+40.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mips_processor.
+
+40.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+40.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mips_processor..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~39 debug messages>
+
+40.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mips_processor.
+Performed a total of 0 changes.
+
+40.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mips_processor'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+40.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+40.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mips_processor..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+40.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mips_processor.
+
+40.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+40.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mips_processor..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~39 debug messages>
+
+40.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mips_processor.
+Performed a total of 0 changes.
+
+40.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mips_processor'.
+Removed a total of 0 cells.
+
+40.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+40.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mips_processor..
+
+40.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mips_processor.
+
+40.23. Finished OPT passes. (There is nothing left to do.)
+
+41. Executing WREDUCE pass (reducing word size of cells).
+Removed top 29 address bits (of 32) from memory init port mips_processor.$flatten\u_stage_id.\u_control.$auto$mem.cc:319:emit$15619 ($flatten\u_stage_id.\u_control.$auto$proc_rom.cc:150:do_switch$15617).
+Removed top 3 bits (of 16) from port B of cell mips_processor.$flatten\u_stage_mem.$ge$/openlane/designs/mips_processor/rtl/core/stage_mem.v:50$1 ($ge).
+Removed top 1 bits (of 2) from port B of cell mips_processor.$flatten\u_stage_ex.$procmux$16098_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell mips_processor.$flatten\u_stage_ex.$procmux$16102_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell mips_processor.$flatten\u_stage_ex.\alu_inst.$procmux$16046_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell mips_processor.$flatten\u_stage_ex.\alu_inst.$procmux$16045_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell mips_processor.$flatten\u_stage_ex.\alu_inst.$procmux$16044_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell mips_processor.$flatten\u_stage_ex.\alu_inst.$procmux$16043_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell mips_processor.$flatten\u_stage_ex.\alu_inst.$procmux$16042_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell mips_processor.$flatten\u_stage_ex.\alu_inst.$procmux$16041_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell mips_processor.$flatten\u_stage_ex.\alu_inst.$procmux$16040_CMP0 ($eq).
+Removed top 15 bits (of 16) from mux cell mips_processor.$flatten\u_stage_ex.\alu_inst.$ternary$/openlane/designs/mips_processor/rtl/core/alu.v:18$55 ($mux).
+Removed top 15 bits (of 16) from mux cell mips_processor.$flatten\u_stage_ex.\alu_inst.$ternary$/openlane/designs/mips_processor/rtl/core/alu.v:17$53 ($mux).
+Removed top 2 bits (of 4) from port B of cell mips_processor.$flatten\u_stage_id.$eq$/openlane/designs/mips_processor/rtl/core/stage_id.v:43$12418 ($eq).
+Removed top 2 bits (of 4) from port B of cell mips_processor.$flatten\u_stage_id.$eq$/openlane/designs/mips_processor/rtl/core/stage_id.v:43$12419 ($eq).
+Removed top 1 bits (of 4) from port B of cell mips_processor.$flatten\u_stage_id.$eq$/openlane/designs/mips_processor/rtl/core/stage_id.v:43$12421 ($eq).
+Removed top 1 bits (of 4) from port B of cell mips_processor.$flatten\u_stage_id.$eq$/openlane/designs/mips_processor/rtl/core/stage_id.v:44$12423 ($eq).
+Removed top 2 bits (of 3) from port B of cell mips_processor.$flatten\u_stage_id.\u_regfile.$procmux$16021_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell mips_processor.$flatten\u_stage_id.\u_regfile.$procmux$16010_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell mips_processor.$flatten\u_stage_id.\u_regfile.$procmux$16000_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell mips_processor.$flatten\u_stage_id.\u_regfile.$procmux$15960_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell mips_processor.$flatten\u_stage_id.\u_regfile.$procmux$15959_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell mips_processor.$flatten\u_stage_id.\u_regfile.$procmux$15958_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell mips_processor.$flatten\u_stage_id.\u_regfile.$procmux$15951_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell mips_processor.$flatten\u_stage_id.\u_regfile.$procmux$15950_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell mips_processor.$flatten\u_stage_id.\u_regfile.$procmux$15949_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell mips_processor.$flatten\u_stage_id.\u_control.$procmux$15738_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell mips_processor.$flatten\u_stage_id.\u_control.$procmux$15734_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell mips_processor.$flatten\u_stage_id.\u_control.$procmux$15733_CMP0 ($eq).
+Removed top 14 bits (of 16) from port B of cell mips_processor.$flatten\u_stage_if.\u_pc_reg.$add$/openlane/designs/mips_processor/rtl/core/pc_reg.v:17$32 ($add).
+Removed top 1 bits (of 2) from port B of cell mips_processor.$flatten\u_stage_if.\u_pc_reg.$procmux$16093_CMP0 ($eq).
+Removed top 15 bits (of 16) from wire mips_processor.$flatten\u_stage_ex.\alu_inst.$ternary$/openlane/designs/mips_processor/rtl/core/alu.v:17$53_Y.
+Removed top 15 bits (of 16) from wire mips_processor.$flatten\u_stage_ex.\alu_inst.$ternary$/openlane/designs/mips_processor/rtl/core/alu.v:18$55_Y.
+
+42. Executing PEEPOPT pass (run peephole optimizers).
+
+43. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mips_processor..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+44. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module mips_processor:
+  creating $macc model for $flatten\u_stage_ex.$add$/openlane/designs/mips_processor/rtl/core/stage_ex.v:110$31 ($add).
+  creating $macc model for $flatten\u_stage_ex.\alu_inst.$add$/openlane/designs/mips_processor/rtl/core/alu.v:12$47 ($add).
+  creating $macc model for $flatten\u_stage_ex.\alu_inst.$sub$/openlane/designs/mips_processor/rtl/core/alu.v:13$48 ($sub).
+  creating $macc model for $flatten\u_stage_if.\u_pc_reg.$add$/openlane/designs/mips_processor/rtl/core/pc_reg.v:17$32 ($add).
+  creating $alu model for $macc $flatten\u_stage_if.\u_pc_reg.$add$/openlane/designs/mips_processor/rtl/core/pc_reg.v:17$32.
+  creating $alu model for $macc $flatten\u_stage_ex.\alu_inst.$sub$/openlane/designs/mips_processor/rtl/core/alu.v:13$48.
+  creating $alu model for $macc $flatten\u_stage_ex.\alu_inst.$add$/openlane/designs/mips_processor/rtl/core/alu.v:12$47.
+  creating $alu model for $macc $flatten\u_stage_ex.$add$/openlane/designs/mips_processor/rtl/core/stage_ex.v:110$31.
+  creating $alu model for $flatten\u_stage_ex.\alu_inst.$lt$/openlane/designs/mips_processor/rtl/core/alu.v:17$52 ($lt): new $alu
+  creating $alu model for $flatten\u_stage_ex.\alu_inst.$lt$/openlane/designs/mips_processor/rtl/core/alu.v:18$54 ($lt): new $alu
+  creating $alu model for $flatten\u_stage_mem.$ge$/openlane/designs/mips_processor/rtl/core/stage_mem.v:50$1 ($ge): new $alu
+  creating $alu model for $flatten\u_stage_mem.$le$/openlane/designs/mips_processor/rtl/core/stage_mem.v:50$2 ($le): new $alu
+  creating $alu cell for $flatten\u_stage_mem.$le$/openlane/designs/mips_processor/rtl/core/stage_mem.v:50$2: $auto$alumacc.cc:485:replace_alu$16232
+  creating $alu cell for $flatten\u_stage_mem.$ge$/openlane/designs/mips_processor/rtl/core/stage_mem.v:50$1: $auto$alumacc.cc:485:replace_alu$16241
+  creating $alu cell for $flatten\u_stage_ex.$add$/openlane/designs/mips_processor/rtl/core/stage_ex.v:110$31: $auto$alumacc.cc:485:replace_alu$16250
+  creating $alu cell for $flatten\u_stage_ex.\alu_inst.$lt$/openlane/designs/mips_processor/rtl/core/alu.v:18$54: $auto$alumacc.cc:485:replace_alu$16253
+  creating $alu cell for $flatten\u_stage_ex.\alu_inst.$lt$/openlane/designs/mips_processor/rtl/core/alu.v:17$52: $auto$alumacc.cc:485:replace_alu$16264
+  creating $alu cell for $flatten\u_stage_ex.\alu_inst.$add$/openlane/designs/mips_processor/rtl/core/alu.v:12$47: $auto$alumacc.cc:485:replace_alu$16277
+  creating $alu cell for $flatten\u_stage_ex.\alu_inst.$sub$/openlane/designs/mips_processor/rtl/core/alu.v:13$48: $auto$alumacc.cc:485:replace_alu$16280
+  creating $alu cell for $flatten\u_stage_if.\u_pc_reg.$add$/openlane/designs/mips_processor/rtl/core/pc_reg.v:17$32: $auto$alumacc.cc:485:replace_alu$16283
+  created 8 $alu and 0 $macc cells.
+
+45. Executing SHARE pass (SAT-based resource sharing).
+
+46. Executing OPT pass (performing simple optimizations).
+
+46.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mips_processor.
+<suppressed ~2 debug messages>
+
+46.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mips_processor'.
+Removed a total of 0 cells.
+
+46.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mips_processor..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~39 debug messages>
+
+46.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mips_processor.
+Performed a total of 0 changes.
+
+46.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mips_processor'.
+Removed a total of 0 cells.
+
+46.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+46.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mips_processor..
+Removed 2 unused cells and 6 unused wires.
+<suppressed ~3 debug messages>
+
+46.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mips_processor.
+
+46.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+46.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mips_processor..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~39 debug messages>
+
+46.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mips_processor.
+Performed a total of 0 changes.
+
+46.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mips_processor'.
+Removed a total of 0 cells.
+
+46.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+46.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mips_processor..
+
+46.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mips_processor.
+
+46.16. Finished OPT passes. (There is nothing left to do.)
+
+47. Executing MEMORY pass.
+
+47.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+47.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+47.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+47.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+47.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `$flatten\u_stage_id.\u_control.$auto$proc_rom.cc:150:do_switch$15617'[0] in module `\mips_processor': no output FF found.
+Checking read port address `$flatten\u_stage_id.\u_control.$auto$proc_rom.cc:150:do_switch$15617'[0] in module `\mips_processor': address FF has async set and/or reset, not supported.
+
+47.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mips_processor..
+
+47.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+47.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+47.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mips_processor..
+
+47.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+48. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mips_processor..
+
+49. Executing OPT pass (performing simple optimizations).
+
+49.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mips_processor.
+<suppressed ~30 debug messages>
+
+49.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mips_processor'.
+Removed a total of 0 cells.
+
+49.3. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $auto$ff.cc:266:slice$16198 ($adffe) from module mips_processor (D = \u_stage_if.u_pc_reg.pc_next [0], Q = \u_stage_if.u_pc_reg.pc [0]).
+
+49.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mips_processor..
+Removed 8 unused cells and 12 unused wires.
+<suppressed ~9 debug messages>
+
+49.5. Rerunning OPT passes. (Removed registers in this run.)
+
+49.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mips_processor.
+<suppressed ~2 debug messages>
+
+49.7. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mips_processor'.
+Removed a total of 0 cells.
+
+49.8. Executing OPT_DFF pass (perform DFF optimizations).
+
+49.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mips_processor..
+
+49.10. Finished fast OPT passes.
+
+50. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory $flatten\u_stage_id.\u_control.$auto$proc_rom.cc:150:do_switch$15617 in module \mips_processor:
+  created 8 $dff cells and 0 static cells of width 6.
+  read interface: 0 $dff and 7 $mux cells.
+  write interface: 0 write mux blocks.
+
+51. Executing OPT pass (performing simple optimizations).
+
+51.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mips_processor.
+
+51.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mips_processor'.
+Removed a total of 0 cells.
+
+51.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mips_processor..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~37 debug messages>
+
+51.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mips_processor.
+    Consolidated identical input bits for $mux cell $memory$flatten\u_stage_id.\u_control.$auto$proc_rom.cc:150:do_switch$15617$rdmux[0][2][2]$16313:
+      Old ports: A=6'010001, B=6'010101, Y=$memory$flatten\u_stage_id.\u_control.$auto$proc_rom.cc:150:do_switch$15617$rdmux[0][1][1]$a$16305
+      New ports: A=1'0, B=1'1, Y=$memory$flatten\u_stage_id.\u_control.$auto$proc_rom.cc:150:do_switch$15617$rdmux[0][1][1]$a$16305 [2]
+      New connections: { $memory$flatten\u_stage_id.\u_control.$auto$proc_rom.cc:150:do_switch$15617$rdmux[0][1][1]$a$16305 [5:3] $memory$flatten\u_stage_id.\u_control.$auto$proc_rom.cc:150:do_switch$15617$rdmux[0][1][1]$a$16305 [1:0] } = 5'01001
+    Consolidated identical input bits for $mux cell $memory$flatten\u_stage_id.\u_control.$auto$proc_rom.cc:150:do_switch$15617$rdmux[0][2][1]$16310:
+      Old ports: A=6'001001, B=6'001101, Y=$memory$flatten\u_stage_id.\u_control.$auto$proc_rom.cc:150:do_switch$15617$rdmux[0][1][0]$b$16303
+      New ports: A=1'0, B=1'1, Y=$memory$flatten\u_stage_id.\u_control.$auto$proc_rom.cc:150:do_switch$15617$rdmux[0][1][0]$b$16303 [2]
+      New connections: { $memory$flatten\u_stage_id.\u_control.$auto$proc_rom.cc:150:do_switch$15617$rdmux[0][1][0]$b$16303 [5:3] $memory$flatten\u_stage_id.\u_control.$auto$proc_rom.cc:150:do_switch$15617$rdmux[0][1][0]$b$16303 [1:0] } = 5'00101
+    Consolidated identical input bits for $mux cell $memory$flatten\u_stage_id.\u_control.$auto$proc_rom.cc:150:do_switch$15617$rdmux[0][2][0]$16307:
+      Old ports: A=6'000001, B=6'000101, Y=$memory$flatten\u_stage_id.\u_control.$auto$proc_rom.cc:150:do_switch$15617$rdmux[0][1][0]$a$16302
+      New ports: A=1'0, B=1'1, Y=$memory$flatten\u_stage_id.\u_control.$auto$proc_rom.cc:150:do_switch$15617$rdmux[0][1][0]$a$16302 [2]
+      New connections: { $memory$flatten\u_stage_id.\u_control.$auto$proc_rom.cc:150:do_switch$15617$rdmux[0][1][0]$a$16302 [5:3] $memory$flatten\u_stage_id.\u_control.$auto$proc_rom.cc:150:do_switch$15617$rdmux[0][1][0]$a$16302 [1:0] } = 5'00001
+    Consolidated identical input bits for $mux cell $flatten\u_hazard.$procmux$15621:
+      Old ports: A=2'00, B=2'10, Y=$flatten\u_hazard.$2\fwd_b_sel[1:0]
+      New ports: A=1'0, B=1'1, Y=$flatten\u_hazard.$2\fwd_b_sel[1:0] [1]
+      New connections: $flatten\u_hazard.$2\fwd_b_sel[1:0] [0] = 1'0
+    Consolidated identical input bits for $mux cell $flatten\u_hazard.$procmux$15630:
+      Old ports: A=2'00, B=2'10, Y=$flatten\u_hazard.$2\fwd_a_sel[1:0]
+      New ports: A=1'0, B=1'1, Y=$flatten\u_hazard.$2\fwd_a_sel[1:0] [1]
+      New connections: $flatten\u_hazard.$2\fwd_a_sel[1:0] [0] = 1'0
+    Consolidated identical input bits for $mux cell $flatten\u_id_ex_reg.$procmux$15672:
+      Old ports: A={ \u_if_id_reg.id_instr [5] \u_if_id_reg.id_instr [5] \u_if_id_reg.id_instr [5] \u_if_id_reg.id_instr [5] \u_if_id_reg.id_instr [5] \u_if_id_reg.id_instr [5] \u_if_id_reg.id_instr [5] \u_if_id_reg.id_instr [5] \u_if_id_reg.id_instr [5] \u_if_id_reg.id_instr [5:0] 1'0 }, B=16'0000000000000000, Y=$flatten\u_id_ex_reg.$0\ex_branch_offset[15:0]
+      New ports: A=\u_if_id_reg.id_instr [5:0], B=6'000000, Y=$flatten\u_id_ex_reg.$0\ex_branch_offset[15:0] [6:1]
+      New connections: { $flatten\u_id_ex_reg.$0\ex_branch_offset[15:0] [15:7] $flatten\u_id_ex_reg.$0\ex_branch_offset[15:0] [0] } = { $flatten\u_id_ex_reg.$0\ex_branch_offset[15:0] [6] $flatten\u_id_ex_reg.$0\ex_branch_offset[15:0] [6] $flatten\u_id_ex_reg.$0\ex_branch_offset[15:0] [6] $flatten\u_id_ex_reg.$0\ex_branch_offset[15:0] [6] $flatten\u_id_ex_reg.$0\ex_branch_offset[15:0] [6] $flatten\u_id_ex_reg.$0\ex_branch_offset[15:0] [6] $flatten\u_id_ex_reg.$0\ex_branch_offset[15:0] [6] $flatten\u_id_ex_reg.$0\ex_branch_offset[15:0] [6] $flatten\u_id_ex_reg.$0\ex_branch_offset[15:0] [6] 1'0 }
+    Consolidated identical input bits for $mux cell $flatten\u_stage_id.$ternary$/openlane/designs/mips_processor/rtl/core/stage_id.v:48$12424:
+      Old ports: A={ \u_if_id_reg.id_instr [5] \u_if_id_reg.id_instr [5] \u_if_id_reg.id_instr [5] \u_if_id_reg.id_instr [5] \u_if_id_reg.id_instr [5] \u_if_id_reg.id_instr [5] \u_if_id_reg.id_instr [5] \u_if_id_reg.id_instr [5] \u_if_id_reg.id_instr [5] \u_if_id_reg.id_instr [5] \u_if_id_reg.id_instr [5:0] }, B={ 10'0000000000 \u_if_id_reg.id_instr [5:0] }, Y=$flatten\u_stage_id.$ternary$/openlane/designs/mips_processor/rtl/core/stage_id.v:48$12424_Y
+      New ports: A=\u_if_id_reg.id_instr [5], B=1'0, Y=$flatten\u_stage_id.$ternary$/openlane/designs/mips_processor/rtl/core/stage_id.v:48$12424_Y [6]
+      New connections: { $flatten\u_stage_id.$ternary$/openlane/designs/mips_processor/rtl/core/stage_id.v:48$12424_Y [15:7] $flatten\u_stage_id.$ternary$/openlane/designs/mips_processor/rtl/core/stage_id.v:48$12424_Y [5:0] } = { $flatten\u_stage_id.$ternary$/openlane/designs/mips_processor/rtl/core/stage_id.v:48$12424_Y [6] $flatten\u_stage_id.$ternary$/openlane/designs/mips_processor/rtl/core/stage_id.v:48$12424_Y [6] $flatten\u_stage_id.$ternary$/openlane/designs/mips_processor/rtl/core/stage_id.v:48$12424_Y [6] $flatten\u_stage_id.$ternary$/openlane/designs/mips_processor/rtl/core/stage_id.v:48$12424_Y [6] $flatten\u_stage_id.$ternary$/openlane/designs/mips_processor/rtl/core/stage_id.v:48$12424_Y [6] $flatten\u_stage_id.$ternary$/openlane/designs/mips_processor/rtl/core/stage_id.v:48$12424_Y [6] $flatten\u_stage_id.$ternary$/openlane/designs/mips_processor/rtl/core/stage_id.v:48$12424_Y [6] $flatten\u_stage_id.$ternary$/openlane/designs/mips_processor/rtl/core/stage_id.v:48$12424_Y [6] $flatten\u_stage_id.$ternary$/openlane/designs/mips_processor/rtl/core/stage_id.v:48$12424_Y [6] \u_if_id_reg.id_instr [5:0] }
+    Consolidated identical input bits for $mux cell $memory$flatten\u_stage_id.\u_control.$auto$proc_rom.cc:150:do_switch$15617$rdmux[0][2][3]$16316:
+      Old ports: A=6'011001, B=6'100010, Y=$memory$flatten\u_stage_id.\u_control.$auto$proc_rom.cc:150:do_switch$15617$rdmux[0][1][1]$b$16306
+      New ports: A=2'01, B=2'10, Y=$memory$flatten\u_stage_id.\u_control.$auto$proc_rom.cc:150:do_switch$15617$rdmux[0][1][1]$b$16306 [1:0]
+      New connections: $memory$flatten\u_stage_id.\u_control.$auto$proc_rom.cc:150:do_switch$15617$rdmux[0][1][1]$b$16306 [5:2] = { $memory$flatten\u_stage_id.\u_control.$auto$proc_rom.cc:150:do_switch$15617$rdmux[0][1][1]$b$16306 [1:0] $memory$flatten\u_stage_id.\u_control.$auto$proc_rom.cc:150:do_switch$15617$rdmux[0][1][1]$b$16306 [0] 1'0 }
+    Consolidated identical input bits for $mux cell $flatten\u_stage_mem.$ternary$/openlane/designs/mips_processor/rtl/core/stage_mem.v:111$17:
+      Old ports: A={ \u_stage_mem.byte_data [7] \u_stage_mem.byte_data [7] \u_stage_mem.byte_data [7] \u_stage_mem.byte_data [7] \u_stage_mem.byte_data [7] \u_stage_mem.byte_data [7] \u_stage_mem.byte_data [7] \u_stage_mem.byte_data [7] \u_stage_mem.byte_data }, B={ 8'00000000 \u_stage_mem.byte_data }, Y=\u_stage_mem.byte_extended
+      New ports: A=\u_stage_mem.byte_data [7], B=1'0, Y=\u_stage_mem.byte_extended [8]
+      New connections: { \u_stage_mem.byte_extended [15:9] \u_stage_mem.byte_extended [7:0] } = { \u_stage_mem.byte_extended [8] \u_stage_mem.byte_extended [8] \u_stage_mem.byte_extended [8] \u_stage_mem.byte_extended [8] \u_stage_mem.byte_extended [8] \u_stage_mem.byte_extended [8] \u_stage_mem.byte_extended [8] \u_stage_mem.byte_data }
+    Consolidated identical input bits for $mux cell $flatten\u_stage_mem.$ternary$/openlane/designs/mips_processor/rtl/core/stage_mem.v:93$12:
+      Old ports: A=\u_ex_mem_reg.mem_store_data, B={ \u_ex_mem_reg.mem_store_data [7:0] \u_ex_mem_reg.mem_store_data [7:0] }, Y=\dmem_wdata
+      New ports: A=\u_ex_mem_reg.mem_store_data [15:8], B=\u_ex_mem_reg.mem_store_data [7:0], Y=\dmem_wdata [15:8]
+      New connections: \dmem_wdata [7:0] = \u_ex_mem_reg.mem_store_data [7:0]
+    Consolidated identical input bits for $mux cell $ternary$/openlane/designs/mips_processor/rtl/core/mips_processor.v:177$19:
+      Old ports: A=2'00, B=2'11, Y=$ternary$/openlane/designs/mips_processor/rtl/core/mips_processor.v:177$19_Y
+      New ports: A=1'0, B=1'1, Y=$ternary$/openlane/designs/mips_processor/rtl/core/mips_processor.v:177$19_Y [0]
+      New connections: $ternary$/openlane/designs/mips_processor/rtl/core/mips_processor.v:177$19_Y [1] = $ternary$/openlane/designs/mips_processor/rtl/core/mips_processor.v:177$19_Y [0]
+  Optimizing cells in module \mips_processor.
+    Consolidated identical input bits for $mux cell $memory$flatten\u_stage_id.\u_control.$auto$proc_rom.cc:150:do_switch$15617$rdmux[0][1][1]$16304:
+      Old ports: A=$memory$flatten\u_stage_id.\u_control.$auto$proc_rom.cc:150:do_switch$15617$rdmux[0][1][1]$a$16305, B=$memory$flatten\u_stage_id.\u_control.$auto$proc_rom.cc:150:do_switch$15617$rdmux[0][1][1]$b$16306, Y=$memory$flatten\u_stage_id.\u_control.$auto$proc_rom.cc:150:do_switch$15617$rdmux[0][0][0]$b$16300
+      New ports: A={ 1'0 $memory$flatten\u_stage_id.\u_control.$auto$proc_rom.cc:150:do_switch$15617$rdmux[0][1][1]$a$16305 [2] 2'01 }, B={ $memory$flatten\u_stage_id.\u_control.$auto$proc_rom.cc:150:do_switch$15617$rdmux[0][1][1]$b$16306 [0] 1'0 $memory$flatten\u_stage_id.\u_control.$auto$proc_rom.cc:150:do_switch$15617$rdmux[0][1][1]$b$16306 [1:0] }, Y=$memory$flatten\u_stage_id.\u_control.$auto$proc_rom.cc:150:do_switch$15617$rdmux[0][0][0]$b$16300 [3:0]
+      New connections: $memory$flatten\u_stage_id.\u_control.$auto$proc_rom.cc:150:do_switch$15617$rdmux[0][0][0]$b$16300 [5:4] = $memory$flatten\u_stage_id.\u_control.$auto$proc_rom.cc:150:do_switch$15617$rdmux[0][0][0]$b$16300 [1:0]
+    Consolidated identical input bits for $mux cell $memory$flatten\u_stage_id.\u_control.$auto$proc_rom.cc:150:do_switch$15617$rdmux[0][1][0]$16301:
+      Old ports: A=$memory$flatten\u_stage_id.\u_control.$auto$proc_rom.cc:150:do_switch$15617$rdmux[0][1][0]$a$16302, B=$memory$flatten\u_stage_id.\u_control.$auto$proc_rom.cc:150:do_switch$15617$rdmux[0][1][0]$b$16303, Y=$memory$flatten\u_stage_id.\u_control.$auto$proc_rom.cc:150:do_switch$15617$rdmux[0][0][0]$a$16299
+      New ports: A={ 1'0 $memory$flatten\u_stage_id.\u_control.$auto$proc_rom.cc:150:do_switch$15617$rdmux[0][1][0]$a$16302 [2] }, B={ 1'1 $memory$flatten\u_stage_id.\u_control.$auto$proc_rom.cc:150:do_switch$15617$rdmux[0][1][0]$b$16303 [2] }, Y=$memory$flatten\u_stage_id.\u_control.$auto$proc_rom.cc:150:do_switch$15617$rdmux[0][0][0]$a$16299 [3:2]
+      New connections: { $memory$flatten\u_stage_id.\u_control.$auto$proc_rom.cc:150:do_switch$15617$rdmux[0][0][0]$a$16299 [5:4] $memory$flatten\u_stage_id.\u_control.$auto$proc_rom.cc:150:do_switch$15617$rdmux[0][0][0]$a$16299 [1:0] } = 4'0001
+    Consolidated identical input bits for $mux cell $flatten\u_stage_id.$ternary$/openlane/designs/mips_processor/rtl/core/stage_id.v:48$12425:
+      Old ports: A=$flatten\u_stage_id.$ternary$/openlane/designs/mips_processor/rtl/core/stage_id.v:48$12424_Y, B={ \u_if_id_reg.id_instr [5:0] 10'0000000000 }, Y=\u_id_ex_reg.id_imm_ext
+      New ports: A={ $flatten\u_stage_id.$ternary$/openlane/designs/mips_processor/rtl/core/stage_id.v:48$12424_Y [6] $flatten\u_stage_id.$ternary$/openlane/designs/mips_processor/rtl/core/stage_id.v:48$12424_Y [6] $flatten\u_stage_id.$ternary$/openlane/designs/mips_processor/rtl/core/stage_id.v:48$12424_Y [6] $flatten\u_stage_id.$ternary$/openlane/designs/mips_processor/rtl/core/stage_id.v:48$12424_Y [6] $flatten\u_stage_id.$ternary$/openlane/designs/mips_processor/rtl/core/stage_id.v:48$12424_Y [6] $flatten\u_stage_id.$ternary$/openlane/designs/mips_processor/rtl/core/stage_id.v:48$12424_Y [6] $flatten\u_stage_id.$ternary$/openlane/designs/mips_processor/rtl/core/stage_id.v:48$12424_Y [6] \u_if_id_reg.id_instr [5:0] }, B={ \u_if_id_reg.id_instr [5:0] 7'0000000 }, Y={ \u_id_ex_reg.id_imm_ext [15:10] \u_id_ex_reg.id_imm_ext [6:0] }
+      New connections: \u_id_ex_reg.id_imm_ext [9:7] = { \u_id_ex_reg.id_imm_ext [6] \u_id_ex_reg.id_imm_ext [6] \u_id_ex_reg.id_imm_ext [6] }
+  Optimizing cells in module \mips_processor.
+    Consolidated identical input bits for $mux cell $memory$flatten\u_stage_id.\u_control.$auto$proc_rom.cc:150:do_switch$15617$rdmux[0][0][0]$16298:
+      Old ports: A=$memory$flatten\u_stage_id.\u_control.$auto$proc_rom.cc:150:do_switch$15617$rdmux[0][0][0]$a$16299, B=$memory$flatten\u_stage_id.\u_control.$auto$proc_rom.cc:150:do_switch$15617$rdmux[0][0][0]$b$16300, Y={ $flatten\u_stage_id.\u_control.$2\alu_op[3:0] $flatten\u_stage_id.\u_control.$2\jump_reg[0:0] $flatten\u_stage_id.\u_control.$2\reg_write[0:0] }
+      New ports: A={ 1'0 $memory$flatten\u_stage_id.\u_control.$auto$proc_rom.cc:150:do_switch$15617$rdmux[0][0][0]$a$16299 [3:2] 2'01 }, B={ $memory$flatten\u_stage_id.\u_control.$auto$proc_rom.cc:150:do_switch$15617$rdmux[0][0][0]$b$16300 [0] $memory$flatten\u_stage_id.\u_control.$auto$proc_rom.cc:150:do_switch$15617$rdmux[0][0][0]$b$16300 [3:0] }, Y={ $flatten\u_stage_id.\u_control.$2\alu_op[3:0] [2:0] $flatten\u_stage_id.\u_control.$2\jump_reg[0:0] $flatten\u_stage_id.\u_control.$2\reg_write[0:0] }
+      New connections: $flatten\u_stage_id.\u_control.$2\alu_op[3:0] [3] = $flatten\u_stage_id.\u_control.$2\jump_reg[0:0]
+    Consolidated identical input bits for $mux cell $flatten\u_id_ex_reg.$procmux$15678:
+      Old ports: A=\u_id_ex_reg.id_imm_ext, B=16'0000000000000000, Y=$flatten\u_id_ex_reg.$0\ex_imm_ext[15:0]
+      New ports: A={ \u_id_ex_reg.id_imm_ext [15:10] \u_id_ex_reg.id_imm_ext [6:0] }, B=13'0000000000000, Y={ $flatten\u_id_ex_reg.$0\ex_imm_ext[15:0] [15:10] $flatten\u_id_ex_reg.$0\ex_imm_ext[15:0] [6:0] }
+      New connections: $flatten\u_id_ex_reg.$0\ex_imm_ext[15:0] [9:7] = { $flatten\u_id_ex_reg.$0\ex_imm_ext[15:0] [6] $flatten\u_id_ex_reg.$0\ex_imm_ext[15:0] [6] $flatten\u_id_ex_reg.$0\ex_imm_ext[15:0] [6] }
+  Optimizing cells in module \mips_processor.
+Performed a total of 16 changes.
+
+51.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mips_processor'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+51.6. Executing OPT_SHARE pass.
+    Found cells that share an operand and can be merged by moving the $pmux $flatten\u_stage_ex.\alu_inst.$procmux$16037 in front of them:
+        $auto$alumacc.cc:485:replace_alu$16280
+        $auto$alumacc.cc:485:replace_alu$16277
+
+51.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+51.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mips_processor..
+Removed 0 unused cells and 17 unused wires.
+<suppressed ~1 debug messages>
+
+51.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mips_processor.
+<suppressed ~5 debug messages>
+
+51.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+51.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mips_processor..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~39 debug messages>
+
+51.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mips_processor.
+    New ctrl vector for $pmux cell $flatten\u_stage_ex.\alu_inst.$procmux$16037: { $auto$opt_reduce.cc:134:opt_pmux$16327 $flatten\u_stage_ex.\alu_inst.$procmux$16045_CMP $flatten\u_stage_ex.\alu_inst.$procmux$16044_CMP $flatten\u_stage_ex.\alu_inst.$procmux$16043_CMP $flatten\u_stage_ex.\alu_inst.$procmux$16042_CMP $flatten\u_stage_ex.\alu_inst.$procmux$16041_CMP $flatten\u_stage_ex.\alu_inst.$procmux$16039_CMP $auto$opt_reduce.cc:134:opt_pmux$16183 }
+    Consolidated identical input bits for $mux cell $memory$flatten\u_stage_id.\u_control.$auto$proc_rom.cc:150:do_switch$15617$rdmux[0][1][0]$16301:
+      Old ports: A={ 1'0 $memory$flatten\u_stage_id.\u_control.$auto$proc_rom.cc:150:do_switch$15617$rdmux[0][1][0]$a$16302 [2] }, B={ 1'1 $memory$flatten\u_stage_id.\u_control.$auto$proc_rom.cc:150:do_switch$15617$rdmux[0][1][0]$a$16302 [2] }, Y=$memory$flatten\u_stage_id.\u_control.$auto$proc_rom.cc:150:do_switch$15617$rdmux[0][0][0]$a$16299 [3:2]
+      New ports: A=1'0, B=1'1, Y=$memory$flatten\u_stage_id.\u_control.$auto$proc_rom.cc:150:do_switch$15617$rdmux[0][0][0]$a$16299 [3]
+      New connections: $memory$flatten\u_stage_id.\u_control.$auto$proc_rom.cc:150:do_switch$15617$rdmux[0][0][0]$a$16299 [2] = \u_if_id_reg.id_instr [0]
+  Optimizing cells in module \mips_processor.
+Performed a total of 2 changes.
+
+51.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mips_processor'.
+Removed a total of 0 cells.
+
+51.14. Executing OPT_SHARE pass.
+
+51.15. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 0 on $flatten\u_id_ex_reg.$procdff$16114 ($adff) from module mips_processor.
+
+51.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mips_processor..
+Removed 0 unused cells and 4 unused wires.
+<suppressed ~1 debug messages>
+
+51.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mips_processor.
+<suppressed ~2 debug messages>
+
+51.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+51.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mips_processor..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~39 debug messages>
+
+51.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mips_processor.
+Performed a total of 0 changes.
+
+51.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mips_processor'.
+Removed a total of 0 cells.
+
+51.22. Executing OPT_SHARE pass.
+
+51.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+51.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mips_processor..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+51.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mips_processor.
+
+51.26. Rerunning OPT passes. (Maybe there is more to do..)
+
+51.27. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mips_processor..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~39 debug messages>
+
+51.28. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mips_processor.
+Performed a total of 0 changes.
+
+51.29. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mips_processor'.
+Removed a total of 0 cells.
+
+51.30. Executing OPT_SHARE pass.
+
+51.31. Executing OPT_DFF pass (perform DFF optimizations).
+
+51.32. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mips_processor..
+
+51.33. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mips_processor.
+
+51.34. Finished OPT passes. (There is nothing left to do.)
+
+52. Executing TECHMAP pass (map to technology primitives).
+
+52.1. Executing Verilog-2005 frontend: /build/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/build/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+52.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $adff.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $or.
+Using template $paramod$67e8f4b8dba01cd3d8fc718acd02276257d102de\_90_alu for cells of type $alu.
+Using template $paramod$3fa4d8c2b730442484d1c6f3ffc3c9e67c05faba\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $logic_not.
+Using template $paramod$0d149ffe75563ef6fcc1a3dddc59d00af28651a7\_90_pmux for cells of type $pmux.
+Using template $paramod$6df0329addda9228fcc2546de2aaf14ad26c98e1\_90_alu for cells of type $alu.
+Using template $paramod$0b42e0ef0120c44ea9490666611378bfd171ba8c\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $not.
+Using template $paramod$d4c0c20b0ee59f495e14575c4397dc0a6dd9e8e6\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $and.
+Using template $paramod$3b7577489eb4433b1d5620cab7f3794743dee5ea\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $adffe.
+Using extmapper simplemap for cells of type $reduce_or.
+Using template $paramod$fb2ccc7567b9f572f99303d62bd705e69acf8cd5\_90_pmux for cells of type $pmux.
+Using template $paramod$b6ec48645094baeb70d6b93add0cdbbe7498ad3c\_90_pmux for cells of type $pmux.
+Using template $paramod$d629d85c8826a74239b9178d1930215a43b0ceb0\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $reduce_bool.
+Running "alumacc" on wrapper $extern:wrap:$neg:A_SIGNED=0:A_WIDTH=16:Y_WIDTH=16:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$neg:A_SIGNED=0:A_WIDTH=16:Y_WIDTH=16:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$neg:A_SIGNED=0:A_WIDTH=16:Y_WIDTH=16:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $paramod$d5c1c4131927aec19f116e7a36372b1981bfcd7e\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $eqx.
+Using extmapper simplemap for cells of type $reduce_xor.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000010000 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32'00000000000000000000000000001111 for cells of type $lcu.
+Using template $paramod$02488ff6fa51b28bbfa470bdd9b0e548b3357746\_90_alu for cells of type $alu.
+No more expansions possible.
+<suppressed ~1529 debug messages>
+
+53. Executing OPT pass (performing simple optimizations).
+
+53.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mips_processor.
+<suppressed ~804 debug messages>
+
+53.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mips_processor'.
+<suppressed ~1197 debug messages>
+Removed a total of 399 cells.
+
+53.3. Executing OPT_DFF pass (perform DFF optimizations).
+Handling never-active EN on $auto$ff.cc:266:slice$18129 ($_DFFE_PN0P_) from module mips_processor (removing D path).
+Setting constant 0-bit at position 0 on $auto$ff.cc:266:slice$18129 ($_DLATCH_N_) from module mips_processor.
+
+53.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mips_processor..
+Removed 345 unused cells and 1228 unused wires.
+<suppressed ~346 debug messages>
+
+53.5. Rerunning OPT passes. (Removed registers in this run.)
+
+53.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mips_processor.
+
+53.7. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mips_processor'.
+Removed a total of 0 cells.
+
+53.8. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 0 on $auto$ff.cc:266:slice$18178 ($_DFF_PN0_) from module mips_processor.
+
+53.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mips_processor..
+
+53.10. Rerunning OPT passes. (Removed registers in this run.)
+
+53.11. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mips_processor.
+<suppressed ~1 debug messages>
+
+53.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mips_processor'.
+Removed a total of 0 cells.
+
+53.13. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 0 on $auto$ff.cc:266:slice$17374 ($_DFFE_PN0P_) from module mips_processor.
+
+53.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mips_processor..
+
+53.15. Rerunning OPT passes. (Removed registers in this run.)
+
+53.16. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mips_processor.
+<suppressed ~1 debug messages>
+
+53.17. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mips_processor'.
+Removed a total of 0 cells.
+
+53.18. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 0 on $auto$ff.cc:266:slice$17084 ($_DFF_PN0_) from module mips_processor.
+
+53.19. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mips_processor..
+
+53.20. Rerunning OPT passes. (Removed registers in this run.)
+
+53.21. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mips_processor.
+
+53.22. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mips_processor'.
+Removed a total of 0 cells.
+
+53.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+53.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mips_processor..
+
+53.25. Finished fast OPT passes.
+
+54. Executing ABC pass (technology mapping using ABC).
+
+54.1. Extracting gate netlist of module `\mips_processor' to `<abc-temp-dir>/input.blif'..
+Extracted 1844 gates and 2207 wires to a netlist network with 361 inputs and 215 outputs.
+
+54.1.1. Executing ABC.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+54.1.2. Re-integrating ABC results.
+ABC RESULTS:              XNOR cells:       40
+ABC RESULTS:               NOR cells:       39
+ABC RESULTS:               MUX cells:      206
+ABC RESULTS:               NOT cells:      117
+ABC RESULTS:             ORNOT cells:       65
+ABC RESULTS:                OR cells:      412
+ABC RESULTS:               AND cells:       56
+ABC RESULTS:              NAND cells:       45
+ABC RESULTS:            ANDNOT cells:      718
+ABC RESULTS:               XOR cells:       80
+ABC RESULTS:        internal signals:     1631
+ABC RESULTS:           input signals:      361
+ABC RESULTS:          output signals:      215
+Removing temp directory.
+
+55. Executing OPT pass (performing simple optimizations).
+
+55.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mips_processor.
+<suppressed ~33 debug messages>
+
+55.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mips_processor'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+55.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+55.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mips_processor..
+Removed 1 unused cells and 1013 unused wires.
+<suppressed ~25 debug messages>
+
+55.5. Finished fast OPT passes.
+
+56. Executing HIERARCHY pass (managing design hierarchy).
+
+56.1. Analyzing design hierarchy..
+Top module:  \mips_processor
+
+56.2. Analyzing design hierarchy..
+Top module:  \mips_processor
+Removed 0 unused modules.
+
+57. Printing statistics.
+
+=== mips_processor ===
+
+   Number of wires:               2027
+   Number of wire bits:           3905
+   Number of public wires:         348
+   Number of public wire bits:    2226
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               2105
+     $_ANDNOT_                     717
+     $_AND_                         56
+     $_DFFE_PN0P_                  157
+     $_DFFE_PN1P_                    1
+     $_DFF_PN0_                    173
+     $_DFF_PN1_                      1
+     $_MUX_                        205
+     $_NAND_                        45
+     $_NOR_                         39
+     $_NOT_                        116
+     $_ORNOT_                       65
+     $_OR_                         410
+     $_XNOR_                        40
+     $_XOR_                         80
+
+58. Executing CHECK pass (checking for obvious problems).
+Checking module mips_processor...
+Found and reported 0 problems.
+
+59. Generating Graphviz representation of design.
+Writing dot description to `/openlane/designs/mips_processor/runs/RUN_2026.05.18_13.51.08/tmp/synthesis/post_techmap.dot'.
+Dumping module mips_processor to page 1.
+
+60. Executing SHARE pass (SAT-based resource sharing).
+
+61. Executing OPT pass (performing simple optimizations).
+
+61.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mips_processor.
+
+61.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mips_processor'.
+Removed a total of 0 cells.
+
+61.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mips_processor..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+61.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mips_processor.
+Performed a total of 0 changes.
+
+61.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mips_processor'.
+Removed a total of 0 cells.
+
+61.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+61.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mips_processor..
+
+61.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mips_processor.
+
+61.9. Finished OPT passes. (There is nothing left to do.)
+
+62. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mips_processor..
+Removed 0 unused cells and 286 unused wires.
+<suppressed ~286 debug messages>
+
+63. Printing statistics.
+
+=== mips_processor ===
+
+   Number of wires:               1741
+   Number of wire bits:           2185
+   Number of public wires:          62
+   Number of public wire bits:     506
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               2105
+     $_ANDNOT_                     717
+     $_AND_                         56
+     $_DFFE_PN0P_                  157
+     $_DFFE_PN1P_                    1
+     $_DFF_PN0_                    173
+     $_DFF_PN1_                      1
+     $_MUX_                        205
+     $_NAND_                        45
+     $_NOR_                         39
+     $_NOT_                        116
+     $_ORNOT_                       65
+     $_OR_                         410
+     $_XNOR_                        40
+     $_XOR_                         80
+
+mapping tbuf
+
+64. Executing TECHMAP pass (map to technology primitives).
+
+64.1. Executing Verilog-2005 frontend: /home/suhani/.ciel/sky130A/libs.tech/openlane/sky130_fd_sc_hd/tribuff_map.v
+Parsing Verilog input from `/home/suhani/.ciel/sky130A/libs.tech/openlane/sky130_fd_sc_hd/tribuff_map.v' to AST representation.
+Generating RTLIL representation for module `\$_TBUF_'.
+Successfully finished Verilog frontend.
+
+64.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~3 debug messages>
+
+65. Executing SIMPLEMAP pass (map simple cells to gate primitives).
+
+66. Executing TECHMAP pass (map to technology primitives).
+
+66.1. Executing Verilog-2005 frontend: /home/suhani/.ciel/sky130A/libs.tech/openlane/sky130_fd_sc_hd/latch_map.v
+Parsing Verilog input from `/home/suhani/.ciel/sky130A/libs.tech/openlane/sky130_fd_sc_hd/latch_map.v' to AST representation.
+Generating RTLIL representation for module `\$_DLATCH_P_'.
+Generating RTLIL representation for module `\$_DLATCH_N_'.
+Successfully finished Verilog frontend.
+
+66.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+67. Executing SIMPLEMAP pass (map simple cells to gate primitives).
+
+68. Executing DFFLIBMAP pass (mapping DFF cells to sequential cells from liberty file).
+  cell sky130_fd_sc_hd__dfxtp_2 (noninv, pins=3, area=21.27) is a direct match for cell type $_DFF_P_.
+  cell sky130_fd_sc_hd__dfrtp_2 (noninv, pins=4, area=26.28) is a direct match for cell type $_DFF_PN0_.
+  cell sky130_fd_sc_hd__dfstp_2 (noninv, pins=4, area=26.28) is a direct match for cell type $_DFF_PN1_.
+  cell sky130_fd_sc_hd__dfbbn_2 (noninv, pins=6, area=35.03) is a direct match for cell type $_DFFSR_NNN_.
+  final dff cell mappings:
+    unmapped dff cell: $_DFF_N_
+    \sky130_fd_sc_hd__dfxtp_2 _DFF_P_ (.CLK( C), .D( D), .Q( Q));
+    unmapped dff cell: $_DFF_NN0_
+    unmapped dff cell: $_DFF_NN1_
+    unmapped dff cell: $_DFF_NP0_
+    unmapped dff cell: $_DFF_NP1_
+    \sky130_fd_sc_hd__dfrtp_2 _DFF_PN0_ (.CLK( C), .D( D), .Q( Q), .RESET_B( R));
+    \sky130_fd_sc_hd__dfstp_2 _DFF_PN1_ (.CLK( C), .D( D), .Q( Q), .SET_B( R));
+    unmapped dff cell: $_DFF_PP0_
+    unmapped dff cell: $_DFF_PP1_
+    \sky130_fd_sc_hd__dfbbn_2 _DFFSR_NNN_ (.CLK_N( C), .D( D), .Q( Q), .Q_N(~Q), .RESET_B( R), .SET_B( S));
+    unmapped dff cell: $_DFFSR_NNP_
+    unmapped dff cell: $_DFFSR_NPN_
+    unmapped dff cell: $_DFFSR_NPP_
+    unmapped dff cell: $_DFFSR_PNN_
+    unmapped dff cell: $_DFFSR_PNP_
+    unmapped dff cell: $_DFFSR_PPN_
+    unmapped dff cell: $_DFFSR_PPP_
+
+68.1. Executing DFFLEGALIZE pass (convert FFs to types supported by the target).
+Mapping DFF cells in module `\mips_processor':
+  mapped 330 $_DFF_PN0_ cells to \sky130_fd_sc_hd__dfrtp_2 cells.
+  mapped 2 $_DFF_PN1_ cells to \sky130_fd_sc_hd__dfstp_2 cells.
+
+69. Printing statistics.
+
+=== mips_processor ===
+
+   Number of wires:               1899
+   Number of wire bits:           2343
+   Number of public wires:          62
+   Number of public wire bits:     506
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               2263
+     $_ANDNOT_                     717
+     $_AND_                         56
+     $_MUX_                        363
+     $_NAND_                        45
+     $_NOR_                         39
+     $_NOT_                        116
+     $_ORNOT_                       65
+     $_OR_                         410
+     $_XNOR_                        40
+     $_XOR_                         80
+     sky130_fd_sc_hd__dfrtp_2      330
+     sky130_fd_sc_hd__dfstp_2        2
+
+[INFO]: USING STRATEGY AREA 0
+
+70. Executing ABC pass (technology mapping using ABC).
+
+70.1. Extracting gate netlist of module `\mips_processor' to `/tmp/yosys-abc-CFxuPT/input.blif'..
+Extracted 1931 gates and 2292 wires to a netlist network with 361 inputs and 318 outputs.
+
+70.1.1. Executing ABC.
+Running ABC command: "/build/bin/yosys-abc" -s -f /tmp/yosys-abc-CFxuPT/abc.script 2>&1
+ABC: ABC command line: "source /tmp/yosys-abc-CFxuPT/abc.script".
+ABC: 
+ABC: + read_blif /tmp/yosys-abc-CFxuPT/input.blif 
+ABC: + read_lib -w /openlane/designs/mips_processor/runs/RUN_2026.05.18_13.51.08/tmp/synthesis/trimmed.lib 
+ABC: Parsing finished successfully.  Parsing time =     0.06 sec
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfbbn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfsbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfstp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfstp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxtp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtn_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_4".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_8".
+ABC: Library "sky130A_merged" from "/openlane/designs/mips_processor/runs/RUN_2026.05.18_13.51.08/tmp/synthesis/trimmed.lib" has 175 cells (17 skipped: 14 seq; 3 tri-state; 0 no func; 0 dont_use).  Time =     0.09 sec
+ABC: Memory =    9.54 MB. Time =     0.09 sec
+ABC: Warning: Detected 2 multi-output gates (for example, "sky130_fd_sc_hd__fa_1").
+ABC: + read_constr -v /openlane/designs/mips_processor/runs/RUN_2026.05.18_13.51.08/tmp/synthesis/synthesis.sdc 
+ABC: Setting driving cell to be "sky130_fd_sc_hd__inv_2".
+ABC: Setting output load to be 33.442001.
+ABC: + read_constr /openlane/designs/mips_processor/runs/RUN_2026.05.18_13.51.08/tmp/synthesis/synthesis.sdc 
+ABC: + fx 
+ABC: + mfs 
+ABC: + strash 
+ABC: + refactor 
+ABC: + balance 
+ABC: + rewrite 
+ABC: + refactor 
+ABC: + balance 
+ABC: + rewrite 
+ABC: + rewrite -z 
+ABC: + balance 
+ABC: + refactor -z 
+ABC: + rewrite -z 
+ABC: + balance 
+ABC: + retime -D -D 20000 -M 5 
+ABC: + scleanup 
+ABC: Error: The network is combinational.
+ABC: + fraig_store 
+ABC: + balance 
+ABC: + fraig_store 
+ABC: + balance 
+ABC: + rewrite 
+ABC: + refactor 
+ABC: + balance 
+ABC: + rewrite 
+ABC: + rewrite -z 
+ABC: + balance 
+ABC: + refactor -z 
+ABC: + rewrite -z 
+ABC: + balance 
+ABC: + fraig_store 
+ABC: + balance 
+ABC: + rewrite 
+ABC: + refactor 
+ABC: + balance 
+ABC: + rewrite 
+ABC: + rewrite -z 
+ABC: + balance 
+ABC: + refactor -z 
+ABC: + rewrite -z 
+ABC: + balance 
+ABC: + fraig_store 
+ABC: + balance 
+ABC: + rewrite 
+ABC: + refactor 
+ABC: + balance 
+ABC: + rewrite 
+ABC: + rewrite -z 
+ABC: + balance 
+ABC: + refactor -z 
+ABC: + rewrite -z 
+ABC: + balance 
+ABC: + fraig_store 
+ABC: + fraig_restore 
+ABC: + amap -m -Q 0.1 -F 20 -A 20 -C 5000 
+ABC: + retime -D -D 20000 
+ABC: + &get -n 
+ABC: + &st 
+ABC: + &dch 
+ABC: + &nf 
+ABC: + &put 
+ABC: + buffer -N 10 -S 750.0 
+ABC: + upsize -D 20000 
+ABC: Current delay (5972.46 ps) does not exceed the target delay (20000.00 ps). Upsizing is not performed.
+ABC: + dnsize -D 20000 
+ABC: + stime -p 
+ABC: WireLoad = "none"  Gates =   1352 ( 25.6 %)   Cap = 11.8 ff (  5.9 %)   Area =    11263.30 ( 74.3 %)   Delay =  6416.41 ps  (  3.7 %)               
+ABC: Path  0 --      26 : 0    5 pi                        A =   0.00  Df =  93.1  -51.2 ps  S = 137.1 ps  Cin =  0.0 ff  Cout =  28.8 ff  Cmax =   0.0 ff  G =    0  
+ABC: Path  1 --     731 : 2    2 sky130_fd_sc_hd__xor2_2   A =  16.27  Df = 291.2  -73.1 ps  S = 130.5 ps  Cin =  8.6 ff  Cout =   6.2 ff  Cmax = 130.0 ff  G =   68  
+ABC: Path  2 --     734 : 4    5 sky130_fd_sc_hd__or4b_2   A =  10.01  Df = 936.5 -298.9 ps  S = 138.0 ps  Cin =  1.5 ff  Cout =  12.1 ff  Cmax = 265.5 ff  G =  790  
+ABC: Path  3 --     807 : 3    1 sky130_fd_sc_hd__or3_2    A =   7.51  Df =1363.0 -616.3 ps  S =  73.5 ps  Cin =  1.5 ff  Cout =   2.4 ff  Cmax = 310.4 ff  G =  154  
+ABC: Path  4 --     811 : 4    1 sky130_fd_sc_hd__a31o_2   A =   8.76  Df =1593.8 -219.9 ps  S =  39.9 ps  Cin =  2.4 ff  Cout =   2.2 ff  Cmax = 271.9 ff  G =   89  
+ABC: Path  5 --     812 : 1    4 sky130_fd_sc_hd__buf_1    A =   3.75  Df =1841.7  -73.8 ps  S = 501.9 ps  Cin =  2.1 ff  Cout =  42.6 ff  Cmax = 130.0 ff  G = 2000  
+ABC: Path  6 --    1016 : 3    1 sky130_fd_sc_hd__mux2_2   A =  11.26  Df =2169.4 -160.7 ps  S =  47.3 ps  Cin =  2.3 ff  Cout =   2.2 ff  Cmax = 297.6 ff  G =   92  
+ABC: Path  7 --    1017 : 1   10 sky130_fd_sc_hd__buf_1    A =   3.75  Df =2370.6  -45.6 ps  S = 385.3 ps  Cin =  2.1 ff  Cout =  32.4 ff  Cmax = 130.0 ff  G = 1465  
+ABC: Path  8 --    1131 : 5    7 sky130_fd_sc_hd__o41a_2   A =  12.51  Df =2954.4 -335.6 ps  S = 140.4 ps  Cin =  2.4 ff  Cout =  25.0 ff  Cmax = 305.8 ff  G = 1022  
+ABC: Path  9 --    1154 : 3    2 sky130_fd_sc_hd__or3_2    A =   7.51  Df =3437.9 -673.1 ps  S =  89.0 ps  Cin =  1.5 ff  Cout =   6.1 ff  Cmax = 310.4 ff  G =  391  
+ABC: Path 10 --    1157 : 3    4 sky130_fd_sc_hd__and3_2   A =   7.51  Df =3678.3 -310.8 ps  S =  93.5 ps  Cin =  1.5 ff  Cout =  13.7 ff  Cmax = 309.5 ff  G =  869  
+ABC: Path 11 --    1192 : 4    2 sky130_fd_sc_hd__or4_2    A =   8.76  Df =4323.3 -598.6 ps  S = 103.7 ps  Cin =  1.5 ff  Cout =   4.1 ff  Cmax = 310.4 ff  G =  257  
+ABC: Path 12 --    1194 : 5    4 sky130_fd_sc_hd__a2111o_2 A =  12.51  Df =4775.1 -820.0 ps  S =  88.8 ps  Cin =  2.4 ff  Cout =  12.1 ff  Cmax = 324.1 ff  G =  476  
+ABC: Path 13 --    1251 : 5    3 sky130_fd_sc_hd__a311o_2  A =  11.26  Df =5196.2 -504.7 ps  S =  72.3 ps  Cin =  2.3 ff  Cout =   9.3 ff  Cmax = 298.5 ff  G =  395  
+ABC: Path 14 --    1284 : 4    2 sky130_fd_sc_hd__a211o_2  A =  10.01  Df =5508.2 -605.3 ps  S =  59.1 ps  Cin =  2.4 ff  Cout =   7.1 ff  Cmax = 325.0 ff  G =  287  
+ABC: Path 15 --    1290 : 4    3 sky130_fd_sc_hd__a31oi_2  A =  12.51  Df =5758.1 -740.8 ps  S = 224.1 ps  Cin =  4.4 ff  Cout =  11.8 ff  Cmax = 118.1 ff  G =  254  
+ABC: Path 16 --    1292 : 2    1 sky130_fd_sc_hd__nor2_2   A =   6.26  Df =5847.2  -29.3 ps  S =  61.0 ps  Cin =  4.4 ff  Cout =   2.5 ff  Cmax = 141.9 ff  G =   53  
+ABC: Path 17 --    1296 : 4    1 sky130_fd_sc_hd__a211o_2  A =  10.01  Df =6110.3 -170.6 ps  S =  44.8 ps  Cin =  2.4 ff  Cout =   2.5 ff  Cmax = 325.0 ff  G =   98  
+ABC: Path 18 --    1297 : 4    1 sky130_fd_sc_hd__a22o_2   A =  10.01  Df =6416.4 -246.2 ps  S = 179.4 ps  Cin =  2.3 ff  Cout =  33.4 ff  Cmax = 301.2 ff  G = 1424  
+ABC: Start-point = pi25 (\u_ex_mem_reg.mem_rd_addr [2]).  End-point = po60 (\u_ex_mem_reg.ex_alu_result [14]).
+ABC: + print_stats -m 
+ABC: netlist                       : i/o =  361/  318  lat =    0  nd =  1352  edge =   3533  area =11263.11  delay =20.00  lev = 20
+ABC: + write_blif /tmp/yosys-abc-CFxuPT/output.blif 
+
+70.1.2. Re-integrating ABC results.
+ABC RESULTS:   sky130_fd_sc_hd__nor3b_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o2111a_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a32oi_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__mux2_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o22ai_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__nor4b_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a221oi_2 cells:        5
+ABC RESULTS:   sky130_fd_sc_hd__or4b_2 cells:        5
+ABC RESULTS:   sky130_fd_sc_hd__o221a_2 cells:        5
+ABC RESULTS:   sky130_fd_sc_hd__o32a_2 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__o41a_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o211ai_2 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__o2111ai_2 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__a21boi_2 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__o21ba_2 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__o22a_2 cells:        5
+ABC RESULTS:   sky130_fd_sc_hd__o21bai_2 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__or4_2 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__a41oi_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__nand3b_2 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__or4bb_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o2bb2a_2 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__a311o_2 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__or2b_2 cells:        8
+ABC RESULTS:   sky130_fd_sc_hd__nand3_2 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__a2111o_2 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__a31oi_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a41o_2 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__o31a_2 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__and3b_2 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__nor3_2 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__nor4_2 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__a32o_2 cells:        6
+ABC RESULTS:   sky130_fd_sc_hd__or3b_2 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__a31o_2 cells:       19
+ABC RESULTS:   sky130_fd_sc_hd__a2bb2o_2 cells:        9
+ABC RESULTS:   sky130_fd_sc_hd__a21bo_2 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__nand2_2 cells:       45
+ABC RESULTS:   sky130_fd_sc_hd__o211a_2 cells:       28
+ABC RESULTS:   sky130_fd_sc_hd__o21ai_2 cells:       44
+ABC RESULTS:   sky130_fd_sc_hd__or3_2 cells:       17
+ABC RESULTS:   sky130_fd_sc_hd__a221o_2 cells:       31
+ABC RESULTS:   sky130_fd_sc_hd__a211o_2 cells:       57
+ABC RESULTS:   sky130_fd_sc_hd__o21a_2 cells:       32
+ABC RESULTS:   sky130_fd_sc_hd__inv_2 cells:       51
+ABC RESULTS:   sky130_fd_sc_hd__or2_2 cells:       22
+ABC RESULTS:   sky130_fd_sc_hd__and2_2 cells:       53
+ABC RESULTS:   sky130_fd_sc_hd__a21oi_2 cells:       26
+ABC RESULTS:   sky130_fd_sc_hd__and3_2 cells:       30
+ABC RESULTS:   sky130_fd_sc_hd__a21o_2 cells:       32
+ABC RESULTS:   sky130_fd_sc_hd__and2b_2 cells:        5
+ABC RESULTS:   sky130_fd_sc_hd__xor2_2 cells:       25
+ABC RESULTS:   sky130_fd_sc_hd__xnor2_2 cells:       28
+ABC RESULTS:   sky130_fd_sc_hd__and4bb_2 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__and4b_2 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__nor2_2 cells:       48
+ABC RESULTS:   sky130_fd_sc_hd__a22o_2 cells:      123
+ABC RESULTS:   sky130_fd_sc_hd__and4_2 cells:        8
+ABC RESULTS:   sky130_fd_sc_hd__mux2_2 cells:      222
+ABC RESULTS:   sky130_fd_sc_hd__buf_1 cells:      295
+ABC RESULTS:        internal signals:     1613
+ABC RESULTS:           input signals:      361
+ABC RESULTS:          output signals:      318
+Removing temp directory.
+
+71. Executing SETUNDEF pass (replace undef values with defined constants).
+
+72. Executing HILOMAP pass (mapping to constant drivers).
+
+73. Executing SPLITNETS pass (splitting up multi-bit signals).
+
+74. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mips_processor..
+Removed 5 unused cells and 2333 unused wires.
+<suppressed ~50 debug messages>
+
+75. Executing INSBUF pass (insert buffer cells for connected wires).
+Add mips_processor/$auto$insbuf.cc:97:execute$24701: \dbg_pc [1] -> \imem_addr [1]
+Add mips_processor/$auto$insbuf.cc:97:execute$24702: \dbg_pc [2] -> \imem_addr [2]
+Add mips_processor/$auto$insbuf.cc:97:execute$24703: \dbg_pc [3] -> \imem_addr [3]
+Add mips_processor/$auto$insbuf.cc:97:execute$24704: \dbg_pc [4] -> \imem_addr [4]
+Add mips_processor/$auto$insbuf.cc:97:execute$24705: \dbg_pc [5] -> \imem_addr [5]
+Add mips_processor/$auto$insbuf.cc:97:execute$24706: \dbg_pc [6] -> \imem_addr [6]
+Add mips_processor/$auto$insbuf.cc:97:execute$24707: \dbg_pc [7] -> \imem_addr [7]
+Add mips_processor/$auto$insbuf.cc:97:execute$24708: \dbg_pc [8] -> \imem_addr [8]
+Add mips_processor/$auto$insbuf.cc:97:execute$24709: \dbg_pc [9] -> \imem_addr [9]
+Add mips_processor/$auto$insbuf.cc:97:execute$24710: \dbg_pc [10] -> \imem_addr [10]
+
+76. Executing CHECK pass (checking for obvious problems).
+Checking module mips_processor...
+Warning: Wire mips_processor.\imem_en is used but has no driver.
+Warning: Wire mips_processor.\imem_addr [10] is used but has no driver.
+Warning: Wire mips_processor.\imem_addr [9] is used but has no driver.
+Warning: Wire mips_processor.\imem_addr [8] is used but has no driver.
+Warning: Wire mips_processor.\imem_addr [7] is used but has no driver.
+Warning: Wire mips_processor.\imem_addr [6] is used but has no driver.
+Warning: Wire mips_processor.\imem_addr [5] is used but has no driver.
+Warning: Wire mips_processor.\imem_addr [4] is used but has no driver.
+Warning: Wire mips_processor.\imem_addr [3] is used but has no driver.
+Warning: Wire mips_processor.\imem_addr [2] is used but has no driver.
+Warning: Wire mips_processor.\imem_addr [1] is used but has no driver.
+Warning: Wire mips_processor.\imem_addr [0] is used but has no driver.
+Warning: Wire mips_processor.\dmem_we is used but has no driver.
+Warning: Wire mips_processor.\dmem_wdata [15] is used but has no driver.
+Warning: Wire mips_processor.\dmem_wdata [14] is used but has no driver.
+Warning: Wire mips_processor.\dmem_wdata [13] is used but has no driver.
+Warning: Wire mips_processor.\dmem_wdata [12] is used but has no driver.
+Warning: Wire mips_processor.\dmem_wdata [11] is used but has no driver.
+Warning: Wire mips_processor.\dmem_wdata [10] is used but has no driver.
+Warning: Wire mips_processor.\dmem_wdata [9] is used but has no driver.
+Warning: Wire mips_processor.\dmem_wdata [8] is used but has no driver.
+Warning: Wire mips_processor.\dmem_wdata [7] is used but has no driver.
+Warning: Wire mips_processor.\dmem_wdata [6] is used but has no driver.
+Warning: Wire mips_processor.\dmem_wdata [5] is used but has no driver.
+Warning: Wire mips_processor.\dmem_wdata [4] is used but has no driver.
+Warning: Wire mips_processor.\dmem_wdata [3] is used but has no driver.
+Warning: Wire mips_processor.\dmem_wdata [2] is used but has no driver.
+Warning: Wire mips_processor.\dmem_wdata [1] is used but has no driver.
+Warning: Wire mips_processor.\dmem_wdata [0] is used but has no driver.
+Warning: Wire mips_processor.\dmem_en is used but has no driver.
+Warning: Wire mips_processor.\dmem_byte_en [1] is used but has no driver.
+Warning: Wire mips_processor.\dmem_byte_en [0] is used but has no driver.
+Warning: Wire mips_processor.\dmem_addr [15] is used but has no driver.
+Warning: Wire mips_processor.\dmem_addr [14] is used but has no driver.
+Warning: Wire mips_processor.\dmem_addr [13] is used but has no driver.
+Warning: Wire mips_processor.\dmem_addr [12] is used but has no driver.
+Warning: Wire mips_processor.\dmem_addr [11] is used but has no driver.
+Warning: Wire mips_processor.\dmem_addr [10] is used but has no driver.
+Warning: Wire mips_processor.\dmem_addr [9] is used but has no driver.
+Warning: Wire mips_processor.\dmem_addr [8] is used but has no driver.
+Warning: Wire mips_processor.\dmem_addr [7] is used but has no driver.
+Warning: Wire mips_processor.\dmem_addr [6] is used but has no driver.
+Warning: Wire mips_processor.\dmem_addr [5] is used but has no driver.
+Warning: Wire mips_processor.\dmem_addr [4] is used but has no driver.
+Warning: Wire mips_processor.\dmem_addr [3] is used but has no driver.
+Warning: Wire mips_processor.\dmem_addr [2] is used but has no driver.
+Warning: Wire mips_processor.\dmem_addr [1] is used but has no driver.
+Warning: Wire mips_processor.\dmem_addr [0] is used but has no driver.
+Warning: Wire mips_processor.\dbg_stall is used but has no driver.
+Warning: Wire mips_processor.\dbg_reg_write is used but has no driver.
+Warning: Wire mips_processor.\dbg_pc [15] is used but has no driver.
+Warning: Wire mips_processor.\dbg_pc [14] is used but has no driver.
+Warning: Wire mips_processor.\dbg_pc [13] is used but has no driver.
+Warning: Wire mips_processor.\dbg_pc [12] is used but has no driver.
+Warning: Wire mips_processor.\dbg_pc [11] is used but has no driver.
+Warning: Wire mips_processor.\dbg_pc [10] is used but has no driver.
+Warning: Wire mips_processor.\dbg_pc [9] is used but has no driver.
+Warning: Wire mips_processor.\dbg_pc [8] is used but has no driver.
+Warning: Wire mips_processor.\dbg_pc [7] is used but has no driver.
+Warning: Wire mips_processor.\dbg_pc [6] is used but has no driver.
+Warning: Wire mips_processor.\dbg_pc [5] is used but has no driver.
+Warning: Wire mips_processor.\dbg_pc [4] is used but has no driver.
+Warning: Wire mips_processor.\dbg_pc [3] is used but has no driver.
+Warning: Wire mips_processor.\dbg_pc [2] is used but has no driver.
+Warning: Wire mips_processor.\dbg_pc [1] is used but has no driver.
+Warning: Wire mips_processor.\dbg_pc [0] is used but has no driver.
+Warning: Wire mips_processor.\dbg_mem_write is used but has no driver.
+Warning: Wire mips_processor.\dbg_mem_read is used but has no driver.
+Warning: Wire mips_processor.\dbg_jump is used but has no driver.
+Warning: Wire mips_processor.\dbg_instr [15] is used but has no driver.
+Warning: Wire mips_processor.\dbg_instr [14] is used but has no driver.
+Warning: Wire mips_processor.\dbg_instr [13] is used but has no driver.
+Warning: Wire mips_processor.\dbg_instr [12] is used but has no driver.
+Warning: Wire mips_processor.\dbg_instr [11] is used but has no driver.
+Warning: Wire mips_processor.\dbg_instr [10] is used but has no driver.
+Warning: Wire mips_processor.\dbg_instr [9] is used but has no driver.
+Warning: Wire mips_processor.\dbg_instr [8] is used but has no driver.
+Warning: Wire mips_processor.\dbg_instr [7] is used but has no driver.
+Warning: Wire mips_processor.\dbg_instr [6] is used but has no driver.
+Warning: Wire mips_processor.\dbg_instr [5] is used but has no driver.
+Warning: Wire mips_processor.\dbg_instr [4] is used but has no driver.
+Warning: Wire mips_processor.\dbg_instr [3] is used but has no driver.
+Warning: Wire mips_processor.\dbg_instr [2] is used but has no driver.
+Warning: Wire mips_processor.\dbg_instr [1] is used but has no driver.
+Warning: Wire mips_processor.\dbg_instr [0] is used but has no driver.
+Warning: Wire mips_processor.\dbg_branch_taken is used but has no driver.
+Found and reported 86 problems.
+
+77. Printing statistics.
+
+=== mips_processor ===
+
+   Number of wires:               1635
+   Number of wire bits:           1736
+   Number of public wires:         361
+   Number of public wire bits:     462
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1702
+     sky130_fd_sc_hd__a2111o_2       2
+     sky130_fd_sc_hd__a211o_2       57
+     sky130_fd_sc_hd__a21bo_2        3
+     sky130_fd_sc_hd__a21boi_2       2
+     sky130_fd_sc_hd__a21o_2        32
+     sky130_fd_sc_hd__a21oi_2       26
+     sky130_fd_sc_hd__a221o_2       31
+     sky130_fd_sc_hd__a221oi_2       5
+     sky130_fd_sc_hd__a22o_2       123
+     sky130_fd_sc_hd__a2bb2o_2       9
+     sky130_fd_sc_hd__a311o_2        3
+     sky130_fd_sc_hd__a31o_2        19
+     sky130_fd_sc_hd__a31oi_2        1
+     sky130_fd_sc_hd__a32o_2         6
+     sky130_fd_sc_hd__a32oi_2        1
+     sky130_fd_sc_hd__a41o_2         3
+     sky130_fd_sc_hd__a41oi_2        1
+     sky130_fd_sc_hd__and2_2        53
+     sky130_fd_sc_hd__and2b_2        5
+     sky130_fd_sc_hd__and3_2        30
+     sky130_fd_sc_hd__and3b_2        4
+     sky130_fd_sc_hd__and4_2         8
+     sky130_fd_sc_hd__and4b_2        3
+     sky130_fd_sc_hd__and4bb_2       3
+     sky130_fd_sc_hd__buf_1        295
+     sky130_fd_sc_hd__buf_2         10
+     sky130_fd_sc_hd__conb_1         8
+     sky130_fd_sc_hd__dfrtp_2      330
+     sky130_fd_sc_hd__dfstp_2        2
+     sky130_fd_sc_hd__inv_2         51
+     sky130_fd_sc_hd__mux2_1         1
+     sky130_fd_sc_hd__mux2_2       222
+     sky130_fd_sc_hd__nand2_2       45
+     sky130_fd_sc_hd__nand3_2        3
+     sky130_fd_sc_hd__nand3b_2       3
+     sky130_fd_sc_hd__nor2_2        48
+     sky130_fd_sc_hd__nor3_2         2
+     sky130_fd_sc_hd__nor3b_2        1
+     sky130_fd_sc_hd__nor4_2         2
+     sky130_fd_sc_hd__nor4b_2        1
+     sky130_fd_sc_hd__o2111a_2       1
+     sky130_fd_sc_hd__o2111ai_2      2
+     sky130_fd_sc_hd__o211a_2       28
+     sky130_fd_sc_hd__o211ai_2       2
+     sky130_fd_sc_hd__o21a_2        32
+     sky130_fd_sc_hd__o21ai_2       44
+     sky130_fd_sc_hd__o21ba_2        4
+     sky130_fd_sc_hd__o21bai_2       2
+     sky130_fd_sc_hd__o221a_2        5
+     sky130_fd_sc_hd__o22a_2         5
+     sky130_fd_sc_hd__o22ai_2        1
+     sky130_fd_sc_hd__o2bb2a_2       4
+     sky130_fd_sc_hd__o31a_2         3
+     sky130_fd_sc_hd__o32a_2         2
+     sky130_fd_sc_hd__o41a_2         1
+     sky130_fd_sc_hd__or2_2         22
+     sky130_fd_sc_hd__or2b_2         8
+     sky130_fd_sc_hd__or3_2         17
+     sky130_fd_sc_hd__or3b_2         4
+     sky130_fd_sc_hd__or4_2          2
+     sky130_fd_sc_hd__or4b_2         5
+     sky130_fd_sc_hd__or4bb_2        1
+     sky130_fd_sc_hd__xnor2_2       28
+     sky130_fd_sc_hd__xor2_2        25
+
+   Chip area for module '\mips_processor': 20066.745600
+
+78. Executing Verilog backend.
+Dumping module `\mips_processor'.
+
+Warnings: 87 unique messages, 87 total
+End of script. Logfile hash: 120bc8909a, CPU: user 9.63s system 0.18s, MEM: 73.91 MB peak
+Yosys 0.30+48 (git sha1 14d50a176d5, gcc 8.3.1 -fPIC -Os)
+Time spent: 35% 37x read_verilog (4 sec), 31% 2x abc (4 sec), ...

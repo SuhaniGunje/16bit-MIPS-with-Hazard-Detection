@@ -1,0 +1,36 @@
+[*]
+[*] GTKWave Analyzer v3.3.116 (w)1999-2023 BSI
+[*] Tue May 19 05:55:39 2026
+[*]
+[dumpfile] "/home/suhani/OpenLane/designs/mips_processor/build/tb_nanomips_core.vcd"
+[dumpfile_mtime] "Tue May 19 05:47:11 2026"
+[dumpfile_size] 37300
+[savefile] "/home/suhani/OpenLane/designs/mips_processor/build/tb_mips_processor.gtkw"
+[timestart] 0
+[size] 1920 1081
+[pos] -27 -24
+*-15.839535 340000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[treeopen] tb_mips_processor.
+[treeopen] tb_mips_processor.dut.
+[sst_width] 297
+[signals_width] 158
+[sst_expanded] 1
+[sst_vpaned_height] 325
+@28
+tb_mips_processor.clk
+tb_mips_processor.rst_n
+@22
+tb_mips_processor.dut.u_stage_if.pc[15:0]
+tb_mips_processor.dut.u_stage_if.if_instr[15:0]
+tb_mips_processor.dut.u_stage_id.id_instr[15:0]
+tb_mips_processor.dut.u_stage_ex.alu_out[15:0]
+tb_mips_processor.dut.u_stage_ex.alu_result[15:0]
+tb_mips_processor.dut.u_stage_mem.dmem_wdata[15:0]
+tb_mips_processor.dut.u_stage_wb.wb_data[15:0]
+@28
+tb_mips_processor.dut.u_hazard.fwd_a_sel[1:0]
+tb_mips_processor.dut.u_hazard.fwd_b_sel[1:0]
+tb_mips_processor.dut.u_hazard.ex_hazard_a
+tb_mips_processor.dut.u_hazard.ex_hazard_b
+[pattern_trace] 1
+[pattern_trace] 0

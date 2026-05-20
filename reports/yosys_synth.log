@@ -1,0 +1,199 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Executing script file `synth/synth_nanomips.ys' --
+
+1. Executing Verilog-2005 frontend: rtl/core/nanomips_defs.vh
+Parsing SystemVerilog input from `rtl/core/nanomips_defs.vh' to AST representation.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/core/pc_reg.v
+Parsing Verilog input from `rtl/core/pc_reg.v' to AST representation.
+Generating RTLIL representation for module `\pc_reg'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/core/if_id_reg.v
+Parsing Verilog input from `rtl/core/if_id_reg.v' to AST representation.
+Generating RTLIL representation for module `\if_id_reg'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: rtl/core/regfile.v
+Parsing Verilog input from `rtl/core/regfile.v' to AST representation.
+Generating RTLIL representation for module `\regfile'.
+Warning: Replacing memory \regs with list of registers. See rtl/core/regfile.v:17
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: rtl/core/alu.v
+Parsing Verilog input from `rtl/core/alu.v' to AST representation.
+Generating RTLIL representation for module `\alu'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: rtl/core/control.v
+Parsing Verilog input from `rtl/core/control.v' to AST representation.
+Generating RTLIL representation for module `\control'.
+Successfully finished Verilog frontend.
+
+7. Executing Verilog-2005 frontend: rtl/core/stage_if.v
+Parsing Verilog input from `rtl/core/stage_if.v' to AST representation.
+Generating RTLIL representation for module `\stage_if'.
+Successfully finished Verilog frontend.
+
+8. Executing Verilog-2005 frontend: rtl/core/stage_id.v
+Parsing Verilog input from `rtl/core/stage_id.v' to AST representation.
+Generating RTLIL representation for module `\stage_id'.
+Successfully finished Verilog frontend.
+
+9. Executing Verilog-2005 frontend: rtl/core/id_ex_reg.v
+Parsing Verilog input from `rtl/core/id_ex_reg.v' to AST representation.
+Generating RTLIL representation for module `\id_ex_reg'.
+Successfully finished Verilog frontend.
+
+10. Executing Verilog-2005 frontend: rtl/core/stage_ex.v
+Parsing Verilog input from `rtl/core/stage_ex.v' to AST representation.
+Generating RTLIL representation for module `\stage_ex'.
+Successfully finished Verilog frontend.
+
+11. Executing Verilog-2005 frontend: rtl/core/ex_mem_reg.v
+Parsing Verilog input from `rtl/core/ex_mem_reg.v' to AST representation.
+Generating RTLIL representation for module `\ex_mem_reg'.
+Successfully finished Verilog frontend.
+
+12. Executing Verilog-2005 frontend: rtl/core/stage_mem.v
+Parsing Verilog input from `rtl/core/stage_mem.v' to AST representation.
+Generating RTLIL representation for module `\stage_mem'.
+Successfully finished Verilog frontend.
+
+13. Executing Verilog-2005 frontend: rtl/core/mem_wb_reg.v
+Parsing Verilog input from `rtl/core/mem_wb_reg.v' to AST representation.
+Generating RTLIL representation for module `\mem_wb_reg'.
+Successfully finished Verilog frontend.
+
+14. Executing Verilog-2005 frontend: rtl/core/stage_wb.v
+Parsing Verilog input from `rtl/core/stage_wb.v' to AST representation.
+Generating RTLIL representation for module `\stage_wb'.
+Successfully finished Verilog frontend.
+
+15. Executing Verilog-2005 frontend: rtl/core/hazard.v
+Parsing Verilog input from `rtl/core/hazard.v' to AST representation.
+Generating RTLIL representation for module `\hazard'.
+Successfully finished Verilog frontend.
+
+16. Executing Verilog-2005 frontend: rtl/core/nanomips_core.v
+Parsing Verilog input from `rtl/core/nanomips_core.v' to AST representation.
+Generating RTLIL representation for module `\nanomips_core'.
+Successfully finished Verilog frontend.
+
+17. Executing HIERARCHY pass (managing design hierarchy).
+
+17.1. Analyzing design hierarchy..
+Top module:  \nanomips_core
+Used module:     \stage_wb
+Used module:     \mem_wb_reg
+Used module:     \stage_mem
+Used module:     \ex_mem_reg
+Used module:     \stage_ex
+Used module:         \alu
+Used module:     \id_ex_reg
+Used module:     \stage_id
+Used module:         \control
+Used module:         \regfile
+Used module:     \if_id_reg
+Used module:     \stage_if
+Used module:         \pc_reg
+Used module:     \hazard
+
+17.2. Analyzing design hierarchy..
+Top module:  \nanomips_core
+Used module:     \stage_wb
+Used module:     \mem_wb_reg
+Used module:     \stage_mem
+Used module:     \ex_mem_reg
+Used module:     \stage_ex
+Used module:         \alu
+Used module:     \id_ex_reg
+Used module:     \stage_id
+Used module:         \control
+Used module:         \regfile
+Used module:     \if_id_reg
+Used module:     \stage_if
+Used module:         \pc_reg
+Used module:     \hazard
+Removed 0 unused modules.
+
+18. Executing CHECK pass (checking for obvious problems).
+Checking module nanomips_core...
+Checking module hazard...
+Checking module stage_wb...
+Checking module mem_wb_reg...
+Checking module stage_mem...
+Checking module ex_mem_reg...
+Checking module stage_ex...
+Checking module id_ex_reg...
+Checking module stage_id...
+Checking module stage_if...
+Checking module control...
+Checking module alu...
+Checking module regfile...
+Checking module if_id_reg...
+Checking module pc_reg...
+Found and reported 0 problems.
+
+19. Executing PROC pass (convert processes to netlists).
+Warning: Selection ";#" did not match any module.
+Warning: Selection "Convert" did not match any module.
+Warning: Selection "processes" did not match any module.
+Warning: Selection "(always" did not match any module.
+Warning: Selection "blocks)" did not match any module.
+Warning: Selection "to" did not match any module.
+Warning: Selection "netlists" did not match any module.
+
+19.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+19.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+19.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+19.4. Executing PROC_INIT pass (extract init attributes).
+
+19.5. Executing PROC_ARST pass (detect async resets in processes).
+
+19.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+19.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+19.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+19.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+19.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+19.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+19.12. Executing OPT_EXPR pass (perform const folding).
